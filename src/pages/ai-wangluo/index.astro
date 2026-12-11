@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import AiNetworkSection from '../../components/AiNetworkSection.astro';
+---
+
+<BaseLayout
+  title="AI 网络与梯子使用专区：ChatGPT、Gemini、Claude 稳定节点与排错"
+  description="爬梯子 PATIZI 独立 AI 网络专区：系统解决 ChatGPT、Gemini 与 Claude 的地区限制、IP 风控验证码、IPv6 泄露与客户端固定节点分流问题。"
+  canonicalPath="/ai-wangluo/"
+>
+  <PageHeader
+    variant="ai"
+    kicker="AI NETWORK HUB"
+    title="AI网络使用指南：ChatGPT、Gemini与Claude连接问题及网络配置"
+    description="聚焦 ChatGPT、Google Gemini 与 Claude 三大主流 AI 平台的网络要求、节点地区策略、防风控固定分流与高频报错排错。"
+    breadcrumbs={[{ label: '教程与知识', href: '/jiaocheng/' }, { label: 'AI 网络专区' }]}
+    badges={['ChatGPT / Gemini / Claude', '独立防风控策略组', 'IPv6 与 DNS 排错']}
+  />
+
+  <AiNetworkSection />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">AI TROUBLESHOOTING & ROUTING</div>
+          <h2 class="section-title">AI 网络进阶配置与常见排错入口</h2>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <a href="/guides/clash-verge-rev-guize-moshi/" class="card card-interactive">
+          <span class="badge badge-ai">分流规则</span>
+          <h3 style="margin:0.6rem 0 0.35rem;">如何给 AI 工具单独指定固定节点？</h3>
+          <p style="font-size:0.87rem;color:var(--ink-muted);margin:0;">在 Clash Verge Rev 规则模式中隔离 AI 策略组，防止自动测速切换 IP。</p>
+        </a>
+        <a href="/knowledge/dns-jiexi-yu-fangxielou/" class="card card-interactive">
+          <span class="badge badge-sky">防泄露</span>
+          <h3 style="margin:0.6rem 0 0.35rem;">DNS 污染与 IPv6 位置泄露排查</h3>
+          <p style="font-size:0.87rem;color:var(--ink-muted);margin:0;">解决明明切到美国节点却依然提示「所在地区暂不支持」的隐蔽根因。</p>
+        </a>
+        <a href="/guides/clash-verge-rev-tun-moshi/" class="card card-interactive">
+          <span class="badge badge-orange">终端 CLI</span>
+          <h3 style="margin:0.6rem 0 0.35rem;">开发者 AI CLI 与桌面客户端 TUN 配置</h3>
+          <p style="font-size:0.87rem;color:var(--ink-muted);margin:0;">让命令行调用 OpenAI / Gemini / Anthropic API 稳定走代理不超时。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

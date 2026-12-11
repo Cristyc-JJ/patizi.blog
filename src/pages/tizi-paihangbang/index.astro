@@ -1,0 +1,228 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { VPN_BRANDS } from '../../data/brands';
+import { AIRPORTS } from '../../data/airports';
+import AirportTopThree from '../../components/AirportTopThree.astro';
+import AirportRankingBoard from '../../components/AirportRankingBoard.astro';
+import { EVALUATION_DIMENSIONS, EVIDENCE_TIERS, CHANGELOG_ENTRIES } from '../../data/methodology';
+import { SITE } from '../../config/site';
+
+const faqs = [
+  {
+    q: '为什么这份 2026 梯子排行榜没有给机场打「9.8 分」或写「1000Mbps 实测」？',
+    a: '因为爬梯子 PATIZI 坚持零伪造原则：在没有公开测试环境、测试运营商（电信/联通/移动）与连续晚高峰日志的情况下，任何评分和测速数字都是不负责任的编造。我们公开全部 8 项权重，现阶段先呈现客观技术资料核对与线路基准。',
+  },
+  {
+    q: '新手看排行榜应该怎么选出适合自己的方案？',
+    a: '先按场景归类：需要精细国内分流与多地区节点选「主流开源客户端 + 月付机场」；需要海外办公加密与一键官方 App 选「开源透明商业 VPN」；然后用月付在自己真实宽带下验证晚高峰。',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: '2026 梯子推荐排行榜与公开核验档案',
+    itemListElement: [
+      ...AIRPORTS.map((a, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: `${a.name} (${a.englishName})`,
+        url: new URL(`/airports/${a.slug}/`, SITE.domain).toString(),
+      })),
+      ...VPN_BRANDS.map((b, i) => ({
+        '@type': 'ListItem',
+        position: AIRPORTS.length + i + 1,
+        name: b.name,
+        url: new URL(`/brands/${b.slug}/`, SITE.domain).toString(),
+      })),
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="2026 梯子排行榜：公开 8 维核验体系、线路对比与分类指南"
+  description="爬梯子 PATIZI 2026 梯子排行榜：公开稳定性、速度、性价比、线路架构等 8 项评分权重，严格区分公开资料核对与实测状态，提供按用途与计费方式分类对比。"
+  canonicalPath="/tizi-paihangbang/"
+  jsonLd={jsonLd}
+>
+  <PageHeader
+    kicker="01 · 2026 RANKINGS"
+    title="2026 梯子排行榜与公开核验体系"
+    description="不造假分、不抄他站排名。本榜公开爬梯子 PATIZI 的 8 项评价维度、4 级证据标准、分类对比矩阵及版本更新记录。"
+    breadcrumbs={[{ label: '梯子推荐', href: '/tizi-tuijian/' }, { label: '梯子排行榜' }]}
+    badges={[`更新日期：${SITE.lastUpdated}`, '8 项公开维度', '严格区分资料与实测']}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">TRANSPARENT COMPARISON</div>
+          <h2 class="section-title">综合方案横向核验表（机场基准 + 商业 VPN）</h2>
+          <p class="section-desc">所有数据均标注明确来源与核验日期；待实测项明确留白，不做主观虚构打分。</p>
+        </div>
+        <a href="/methodology/" class="btn btn-outline btn-sm">查看完整评测标准</a>
+      </div>
+
+      <div style="margin-bottom:2rem;">
+        <AirportTopThree />
+      </div>
+
+      <div style="margin-bottom:2.25rem;">
+        <AirportRankingBoard boardId="tizi-rank-airport-board" />
+      </div>
+
+      <div class="section-header" style="margin-bottom:1.1rem;">
+        <div>
+          <div class="section-kicker">COMMERCIAL VPN PROFILES</div>
+          <h3 class="section-title" style="font-size:1.45rem;">商业 VPN 公开资料对比</h3>
+        </div>
+        <a href="/vpn-paihangbang/" class="btn btn-outline btn-sm">查看 VPN 排行榜 →</a>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>序号</th>
+              <th>名称 / 类型</th>
+              <th>线路与协议</th>
+              <th>计费与每 GB 说明</th>
+              <th>退款 / 试错策略</th>
+              <th>核验等级</th>
+              <th>档案</th>
+            </tr>
+          </thead>
+          <tbody>
+            {VPN_BRANDS.map((b, idx) => (
+              <tr>
+                <td><strong style="font-family:var(--font-mono);color:var(--accent-sky);">#{idx + 1}</strong></td>
+                <td>
+                  <strong>{b.name}</strong>
+                  <div style="font-size:0.78rem;color:var(--ink-muted);">商业 VPN</div>
+                </td>
+                <td>{b.protocols.slice(0, 3).join(' / ')}</td>
+                <td>{b.plans[0]?.price}（{b.plans[0]?.pricePerGB}）</td>
+                <td>{b.refundPolicy}</td>
+                <td><span class="badge badge-sky">{b.verificationLabel}</span></td>
+                <td><a href={`/brands/${b.slug}/`} style="color:var(--accent-orange);font-weight:700;">详情 →</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-surface">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">SCORING WEIGHTS</div>
+          <h2 class="section-title">爬梯子 8 项公开评估维度与权重</h2>
+          <p class="section-desc">未来每一家进入实测榜的商业品牌，都将严格按以下 8 项权重披露原始依据。</p>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        {EVALUATION_DIMENSIONS.map((d) => (
+          <div class="card">
+            <div style="font-family:var(--font-mono);font-size:1.45rem;font-weight:900;color:var(--accent-orange);margin-bottom:0.35rem;">{d.weight}</div>
+            <h3 style="font-size:1.02rem;margin-bottom:0.45rem;">{d.name}</h3>
+            <p style="font-size:0.86rem;color:var(--ink-muted);margin-bottom:0.55rem;">{d.whatWeCheck}</p>
+            <div style="font-size:0.78rem;color:var(--ink-subtle);padding-top:0.5rem;border-top:1px dashed var(--border-subtle);">{d.evidenceRequired}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">BY USE CASE</div>
+          <h2 class="section-title">按用途分类指南入口</h2>
+        </div>
+      </div>
+      <div class="grid-4">
+        <a href="/guides/wending-tizi-tuijian/" class="card card-interactive">
+          <span class="badge badge-orange">稳定性优先</span>
+          <h3 style="margin:0.65rem 0 0.4rem;">晚高峰稳定梯子</h3>
+          <p style="font-size:0.87rem;color:var(--ink-muted);margin:0;">评估专线/多入口容灾与主备架构。</p>
+        </a>
+        <a href="/guides/pianyi-tizi-tuijian/" class="card card-interactive">
+          <span class="badge badge-sky">预算优先</span>
+          <h3 style="margin:0.65rem 0 0.4rem;">便宜梯子与按量包</h3>
+          <p style="font-size:0.87rem;color:var(--ink-muted);margin:0;">低成本入门、避开超售与跑路坑。</p>
+        </a>
+        <a href="/ai-wangluo/" class="card card-interactive">
+          <span class="badge badge-cyan">AI 场景</span>
+          <h3 style="margin:0.65rem 0 0.4rem;">ChatGPT / Gemini 梯子</h3>
+          <p style="font-size:0.87rem;color:var(--ink-muted);margin:0;">支持地区、洁净 IP 与防风控分流。</p>
+        </a>
+        <a href="/liumeiti/" class="card card-interactive">
+          <span class="badge badge-neutral">影音场景</span>
+          <h3 style="margin:0.65rem 0 0.4rem;">YouTube / Netflix 梯子</h3>
+          <p style="font-size:0.87rem;color:var(--ink-muted);margin:0;">4K 吞吐需求与低倍率节点搭配。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-surface">
+    <div class="container">
+      <div class="grid-2">
+        <div>
+          <h2 class="section-title" style="font-size:1.5rem;margin-bottom:1rem;">证据分级说明</h2>
+          <div style="display:grid;gap:0.75rem;">
+            {EVIDENCE_TIERS.map((t) => (
+              <div class="card" style="padding:1rem 1.2rem;">
+                <span class:list={['badge', t.badge]}>{t.level}</span>
+                <p style="font-size:0.88rem;color:var(--ink-muted);margin:0.5rem 0 0;">{t.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div>
+          <h2 class="section-title" style="font-size:1.5rem;margin-bottom:1rem;">榜单与标准变更记录</h2>
+          <div style="display:grid;gap:0.75rem;">
+            {CHANGELOG_ENTRIES.map((c) => (
+              <div class="card" style="padding:1rem 1.2rem;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;">
+                  <span class="badge badge-orange">{c.category}</span>
+                  <span style="font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-subtle);">{c.date} · {c.version}</span>
+                </div>
+                <p style="font-size:0.88rem;color:var(--ink-body);margin:0;">{c.summary}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:2.5rem;">
+        <h2 class="section-title" style="font-size:1.5rem;margin-bottom:1rem;">排行榜常见问题 FAQ</h2>
+        <div class="faq-list">
+          {faqs.map((f) => (
+            <details class="faq-item">
+              <summary>{f.q}</summary>
+              <div class="faq-answer">{f.a}</div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

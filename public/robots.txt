@@ -1,4 +1,7 @@
+# PATIZI.BLOG｜爬梯子 — Production Robots Policy
 User-agent: *
 Allow: /
+Disallow: /search/
+Disallow: /404/
 
-Sitemap: https://patizi.blog/sitemap.xml
+Sitemap: https://patizi.blog/sitemap-index.xml

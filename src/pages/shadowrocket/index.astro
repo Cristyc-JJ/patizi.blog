@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { CLIENT_SOFTWARES } from '../../data/clients';
+
+const client = CLIENT_SOFTWARES.find((c) => c.slug === 'shadowrocket')!;
+---
+
+<BaseLayout
+  title="Shadowrocket（小火箭）专题：iPhone 安全下载、订阅导入与规则分流"
+  description="Shadowrocket 小火箭 iOS 完整专题：非国区 App Store 正规获取说明、订阅自动更新、规则模式与 CONNECT 测速设置。"
+  canonicalPath="/shadowrocket/"
+>
+  <PageHeader
+    kicker="CLIENT HUB · SHADOWROCKET"
+    title="Shadowrocket（小火箭）iOS 专题"
+    description={client.tagline}
+    breadcrumbs={[{ label: '软件客户端', href: '/tizi-ruanjian/' }, { label: 'Shadowrocket' }]}
+    badges={[client.license, client.difficulty, 'iOS / iPadOS']}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="notice-box notice-orange" style="margin-bottom:1.75rem;">
+        <strong>防锁机安全提醒：</strong>{client.caution} 严禁在系统「设置 → iCloud」登录任何他人共享 Apple ID。
+      </div>
+      <div class="grid-2">
+        <a href="/guides/shadowrocket-dingyue-jiaocheng/" class="card card-interactive">
+          <span class="badge badge-orange">上手必读</span>
+          <h2 style="font-size:1.18rem;margin:0.6rem 0 0.4rem;">Shadowrocket 订阅导入教程</h2>
+          <p style="color:var(--ink-muted);margin:0;">扫码与 URL 导入、开启自动更新与首次连接验证。</p>
+        </a>
+        <a href="/guides/shadowrocket-guize-shezhi/" class="card card-interactive">
+          <span class="badge badge-sky">进阶优化</span>
+          <h2 style="font-size:1.18rem;margin:0.6rem 0 0.4rem;">Shadowrocket 规则分流与测速设置</h2>
+          <p style="color:var(--ink-muted);margin:0;">配置路由、场景切换与 CONNECT 真实连通测试。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

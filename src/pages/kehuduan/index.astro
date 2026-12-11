@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+---
+
+<BaseLayout
+  title="客户端下载指南：按 Windows、macOS、iOS、Android 平台快速匹配"
+  description="按设备操作系统快速找到对应代理客户端的官方安全下载渠道、安装包架构说明（arm64/x64）与首次配置教程。"
+  canonicalPath="/kehuduan/"
+>
+  <PageHeader
+    kicker="04 · CLIENT DOWNLOADS"
+    title="全平台梯子客户端下载与配置指南"
+    description="按你手头的设备进入对应平台教程，核对 CPU 架构与官方下载源，避免安装仿冒木马包。"
+    breadcrumbs={[{ label: '软件客户端', href: '/tizi-ruanjian/' }, { label: '客户端下载指南' }]}
+  />
+
+  <section class="section">
+    <div class="container grid-2">
+      <a href="/guides/windows-kehuduan-jiaocheng/" class="card card-interactive">
+        <span class="badge badge-sky">Windows 10 / 11</span>
+        <h2 style="font-size:1.25rem;margin:0.65rem 0 0.45rem;">Windows 梯子客户端教程</h2>
+        <p style="color:var(--ink-muted);margin:0;">推荐 Clash Verge Rev (x64-setup.exe) 与 v2rayN，含服务模式、TUN 与端口冲突排错。</p>
+      </a>
+      <a href="/guides/macos-kehuduan-jiaocheng/" class="card card-interactive">
+        <span class="badge badge-orange">macOS M 系列 / Intel</span>
+        <h2 style="font-size:1.25rem;margin:0.65rem 0 0.45rem;">macOS 梯子客户端教程</h2>
+        <p style="color:var(--ink-muted);margin:0;">区分 aarch64 与 x64 安装包，含安全打开设置与终端代理别名。</p>
+      </a>
+      <a href="/guides/iphone-kehuduan-jiaocheng/" class="card card-interactive">
+        <span class="badge badge-cyan">iOS / iPadOS</span>
+        <h2 style="font-size:1.25rem;margin:0.65rem 0 0.45rem;">iPhone / iPad 客户端教程</h2>
+        <p style="color:var(--ink-muted);margin:0;">非国区 App Store 正规获取 Shadowrocket 或开源 sing-box (SFI)。</p>
+      </a>
+      <a href="/guides/android-kehuduan-jiaocheng/" class="card card-interactive">
+        <span class="badge badge-emerald">Android 安卓</span>
+        <h2 style="font-size:1.25rem;margin:0.65rem 0 0.45rem;">Android 客户端教程</h2>
+        <p style="color:var(--ink-muted);margin:0;">FlClash、Clash Meta for Android 与 sing-box (SFA) 选包与分应用代理。</p>
+      </a>
+    </div>
+  </section>
+</BaseLayout>

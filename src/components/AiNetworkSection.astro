@@ -1,0 +1,182 @@
+---
+const aiTools = [
+  {
+    code: 'AI-01',
+    name: 'ChatGPT 网络使用指南',
+    regions: '美国 · 日本 · 新加坡 · 台湾',
+    desc: '解决 Access Denied 地区拦截、频繁人机验证与移动端登录超时。',
+    href: '/guides/chatgpt-wangluo-shiyong-zhinan/',
+  },
+  {
+    code: 'AI-02',
+    name: 'Gemini 网络使用指南',
+    regions: '美国 · 日本 · 新加坡',
+    desc: '排查所在国家/地区暂不支持、API 请求异常与 IPv6 地理泄露。',
+    href: '/guides/gemini-wangluo-shiyong-zhinan/',
+  },
+  {
+    code: 'AI-03',
+    name: 'Claude 网络使用指南',
+    regions: '美国 · 日本 · 英国 · 欧盟合规区',
+    desc: '针对高风控敏感场景的固定节点分流、流式断连与终端代理配置。',
+    href: '/guides/claude-wangluo-shiyong-zhinan/',
+  },
+];
+---
+
+<!-- Phase 03 规范：独立青柠绿与浅灰科技视觉，作为辅助增长板块位于首页后段 -->
+<section class="ai-lime-zone" id="ai-network-zone">
+  <div class="container">
+    <div class="ai-box">
+      <div class="ai-box-head">
+        <div>
+          <span class="badge badge-lime">09 · AI 网络使用专区（辅助场景）</span>
+          <h2 class="ai-box-title">AI 工具网络使用指南：ChatGPT、Gemini 与 Claude 配置</h2>
+          <p class="ai-box-desc">
+            汇总 AI 服务地区要求、固定策略组分流原则与连接故障排查，帮助你在选好机场与客户端后顺畅使用主流 AI 工具。
+          </p>
+        </div>
+        <a href="/ai-wangluo/" class="btn btn-dark btn-sm">进入 AI 网络专题 →</a>
+      </div>
+
+      <div class="ai-compact-grid">
+        {aiTools.map((t) => (
+          <a href={t.href} class="ai-mini-card">
+            <div class="ai-mini-top">
+              <span class="ai-mini-code">{t.code}</span>
+              <span class="ai-mini-reg">{t.regions}</span>
+            </div>
+            <h3>{t.name}</h3>
+            <p>{t.desc}</p>
+            <span class="ai-mini-go">查看指南 →</span>
+          </a>
+        ))}
+      </div>
+
+      <div class="ai-tips-bar">
+        <span><strong>AI 节点选择要点：</strong>避开不支持地区（如香港）</span>
+        <span><strong>防风控建议：</strong>关闭 AI 策略组自动测速，固定单一节点</span>
+        <span><strong>防泄露检查：</strong>启用 Fake-IP，排查本地 IPv6</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ai-lime-zone {
+    padding: 3.25rem 0;
+    background: var(--bg-base);
+  }
+
+  .ai-box {
+    background: linear-gradient(135deg, #EDF2E4 0%, #E4E8DF 60%, #F3F8DD 100%);
+    border: 1.5px solid var(--border-strong);
+    border-top: 4px solid var(--accent-lime);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+  }
+
+  .ai-box-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.15rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .ai-box-title {
+    font-size: clamp(1.38rem, 2.2vw, 1.75rem);
+    font-weight: 900;
+    margin: 0.55rem 0 0.35rem;
+  }
+
+  .ai-box-desc {
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+    max-width: 640px;
+    margin: 0;
+  }
+
+  .ai-compact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .ai-mini-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .ai-mini-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-ridge);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .ai-mini-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+  }
+
+  .ai-mini-code {
+    font-family: var(--font-mono);
+    font-weight: 800;
+    color: var(--accent-lime-ink);
+    background: var(--accent-lime-soft);
+    padding: 0.12rem 0.42rem;
+    border-radius: 5px;
+  }
+
+  .ai-mini-reg {
+    color: var(--ink-subtle);
+  }
+
+  .ai-mini-card h3 {
+    font-size: 1.02rem;
+    font-weight: 800;
+  }
+
+  .ai-mini-card p {
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+    margin: 0;
+    flex: 1;
+  }
+
+  .ai-mini-go {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--accent-ridge);
+  }
+
+  .ai-tips-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    font-size: 0.82rem;
+    color: var(--ink-body);
+    padding-top: 1rem;
+    border-top: 1px dashed var(--border-strong);
+  }
+
+  @media (max-width: 900px) {
+    .ai-compact-grid {
+      grid-template-columns: 1fr;
+    }
+    .ai-box {
+      padding: 1.35rem;
+    }
+  }
+</style>

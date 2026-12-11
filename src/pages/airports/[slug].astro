@@ -1,0 +1,621 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { AIRPORTS, type AirportBrand } from '../../data/airports';
+import { SITE } from '../../config/site';
+
+export async function getStaticPaths() {
+  return AIRPORTS.map((airport) => ({
+    params: { slug: airport.slug },
+    props: { airport },
+  }));
+}
+
+const { airport } = Astro.props as { airport: AirportBrand };
+const canonicalPath = `/airports/${airport.slug}/`;
+const otherAirports = AIRPORTS.filter((a) => a.slug !== airport.slug).slice(0, 4);
+
+const schemas: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: SITE.domain + '/' },
+      { '@type': 'ListItem', position: 2, name: '机场推荐', item: SITE.domain + '/jichang-tuijian/' },
+      { '@type': 'ListItem', position: 3, name: `${airport.name} (${airport.englishName})`, item: new URL(canonicalPath, SITE.domain).toString() },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: `${airport.name}（${airport.englishName}）套餐价格、线路架构与深度资料评测`,
+    description: airport.summary,
+    datePublished: airport.lastVerified,
+    dateModified: airport.lastVerified,
+    inLanguage: 'zh-CN',
+    author: { '@type': 'Organization', name: '爬梯子 PATIZI 编辑部', url: SITE.domain },
+    mainEntityOfPage: new URL(canonicalPath, SITE.domain).toString(),
+  },
+];
+
+if (airport.faqs.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: airport.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  });
+}
+---
+
+<BaseLayout
+  title={`${airport.name}（${airport.englishName}）套餐价格、线路与深度评测`}
+  description={`${airport.name}（${airport.englishName}）完整档案：${airport.positioning}，${airport.lowestMonthlyPrice}，参考优惠码 ${airport.couponCode}，含完整套餐表、线路与协议分析及官方注册入口。`}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  modifiedTime={airport.lastVerified}
+  jsonLd={schemas}
+>
+  <!-- 01 & 02. 品牌 Hero 展示 + Logo 与名称 -->
+  <section class="brand-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span class="breadcrumb-sep">/</span>
+        <a href="/jichang-tuijian/">机场推荐</a>
+        <span class="breadcrumb-sep">/</span>
+        <span>{airport.name}</span>
+      </nav>
+
+      <div class="hero-card">
+        <div class="hero-brand-left">
+          <div class="hero-logo-box">
+            <img
+              src={airport.logo}
+              alt={`${airport.name} (${airport.englishName}) 品牌 Logo`}
+              width="76"
+              height="76"
+            />
+          </div>
+          <div>
+            <div class="hero-badges">
+              <span class="badge badge-orange">NO.{String(airport.ranking).padStart(2, '0')} · {airport.recommendationBadge}</span>
+              <span class="badge badge-sky">{airport.routeType}</span>
+              <span class="badge badge-neutral">核对日期：{airport.lastVerified}</span>
+            </div>
+            <h1 class="brand-h1">{airport.name}（{airport.englishName}）品牌档案与深度评测</h1>
+            <p class="brand-positioning">品牌定位：{airport.positioning}</p>
+          </div>
+        </div>
+
+        <div class="hero-cta-box">
+          <div class="hero-price-label">参考起步价</div>
+          <div class="hero-price-val">{airport.lowestMonthlyPrice}</div>
+          <div class="hero-coupon-line">参考优惠码：<code>{airport.couponCode}</code></div>
+          <a
+            href={airport.officialRegisterUrl}
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            class="btn btn-primary"
+            style="width:100%;"
+          >
+            前往 {airport.name} 官方注册 ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container detail-body">
+    {airport.priceConflictWarning && (
+      <div class="notice-box notice-orange" style="margin-bottom:1.5rem;">
+        <strong>价格来源差异提示：</strong>{airport.priceConflictWarning}
+      </div>
+    )}
+
+    <!-- 03 & 04. 品牌核心介绍 + 品牌特色与定位 -->
+    <section class="detail-section">
+      <div class="grid-2">
+        <div class="card">
+          <span class="sec-num">03</span>
+          <h2>品牌核心介绍</h2>
+          <p class="body-text">{airport.description}</p>
+        </div>
+        <div class="card">
+          <span class="sec-num">04</span>
+          <h2>品牌特色与定位</h2>
+          <p class="body-text" style="margin-bottom:0.75rem;"><strong>核心定位：</strong>{airport.positioning}</p>
+          <div class="kv-grid">
+            <div><span>节点规模</span><strong>{airport.nodeCount}</strong></div>
+            <div><span>流量倍率</span><strong>{airport.multiplier}</strong></div>
+            <div><span>同时在线设备</span><strong>{airport.deviceSupport}</strong></div>
+            <div><span>支持协议</span><strong>{airport.protocols.join(' / ')}</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 & 06. 套餐价格总览 + 完整套餐表（无横向滚动条） -->
+    <section class="detail-section" id="plans">
+      <div class="section-header" style="margin-bottom:1.25rem;">
+        <div>
+          <div class="section-kicker">05 & 06 · PLANS & PRICING</div>
+          <h2 class="section-title" style="font-size:1.55rem;">{airport.name} 完整套餐价格表（共 {airport.plans.length} 档）</h2>
+          <p class="section-desc">
+            固定顺序：月付 → 季付 → 半年付 → 年付 → 一次性；无对应周期标「—」。{airport.couponNote}。
+          </p>
+        </div>
+      </div>
+
+      <div class="plans-box">
+        <div class="plans-head" aria-hidden="true">
+          <span>套餐名称</span>
+          <span>月付</span>
+          <span>季付</span>
+          <span>半年付</span>
+          <span>年付</span>
+          <span>一次性</span>
+          <span>流量 / 倍率</span>
+        </div>
+        {airport.plans.map((p) => (
+          <div class="plan-item-row">
+            <div class="p-name">
+              <strong>{p.name}</strong>
+              <span class="p-cond">{p.condition}</span>
+              {p.originalPriceNote && <span class="p-note">{p.originalPriceNote}</span>}
+              {p.discountedPriceNote && <span class="p-note">{p.discountedPriceNote}</span>}
+              {p.conflictNote && <span class="p-conflict">⚠ {p.conflictNote}</span>}
+            </div>
+            <div class="p-cell" data-label="月付">{p.monthly}</div>
+            <div class="p-cell" data-label="季付">{p.quarterly}</div>
+            <div class="p-cell" data-label="半年付">{p.halfYear}</div>
+            <div class="p-cell" data-label="年付">{p.yearly}</div>
+            <div class="p-cell" data-label="一次性">{p.oneTime}</div>
+            <div class="p-traffic" data-label="流量 / 倍率">
+              <strong>{p.traffic}</strong>
+              <span>倍率：{p.multiplier}</span>
+              <span>优惠码：{p.couponCode}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 07, 08, 09, 10. 线路架构 + 节点地区 + 协议支持 + 倍率说明 -->
+    <section class="detail-section">
+      <div class="grid-2">
+        <div class="card">
+          <span class="sec-num">07 & 08</span>
+          <h2>线路架构与节点地区</h2>
+          <p class="body-text"><strong>线路架构：</strong>{airport.routeDetails}</p>
+          <p class="body-text" style="margin-bottom:0;"><strong>节点地区：</strong>{airport.regionCoverage}</p>
+        </div>
+        <div class="card">
+          <span class="sec-num">09 & 10</span>
+          <h2>协议支持与倍率说明</h2>
+          <p class="body-text"><strong>支持协议：</strong>{airport.protocols.join('、')}。</p>
+          <p class="body-text" style="margin-bottom:0;"><strong>流量倍率：</strong>{airport.multiplier}。如需深入了解倍率对实际流量的影响，请阅读 <a href="/knowledge/jichang-liuliang-beilv/" style="color:var(--accent-orange);text-decoration:underline;">机场流量倍率详解</a>。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 & 12. 客户端兼容 + 使用场景与服务资料 -->
+    <section class="detail-section">
+      <div class="grid-2">
+        <div class="card">
+          <span class="sec-num">11</span>
+          <h2>客户端与操作系统兼容</h2>
+          <p class="body-text"><strong>支持系统：</strong>{airport.osSupport.join(' / ')}</p>
+          <p class="body-text"><strong>兼容客户端：</strong>{airport.clientCompatibility.join('、')}</p>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <a href="/clash-verge-rev/" class="btn btn-outline btn-sm">Clash Verge Rev 教程</a>
+            <a href="/shadowrocket/" class="btn btn-outline btn-sm">Shadowrocket 教程</a>
+          </div>
+        </div>
+        <div class="card">
+          <span class="sec-num">12</span>
+          <h2>适用场景与服务条款资料</h2>
+          <ul class="detail-list">
+            {airport.scenarios.map((s) => <li>{s}</li>)}
+          </ul>
+          <div class="service-notes">
+            <div><strong>AI 工具资料：</strong>{airport.aiSupportNote}</div>
+            <div><strong>流媒体资料：</strong>{airport.streamingSupportNote}</div>
+            <div><strong>客服 / 退款 / 试用：</strong>{airport.supportChannel}；退款政策：{airport.refundPolicy}；免费试用：{airport.trialPolicy}。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13, 14, 15. 品牌优势 + 服务限制 + 选购建议 -->
+    <section class="detail-section">
+      <div class="grid-3">
+        <div class="card">
+          <span class="sec-num">13</span>
+          <h2>品牌优势</h2>
+          <ul class="detail-list">
+            {airport.features.map((f) => <li>{f}</li>)}
+          </ul>
+        </div>
+        <div class="card">
+          <span class="sec-num">14</span>
+          <h2>服务限制与注意事项</h2>
+          <ul class="detail-list">
+            {airport.limitations.map((l) => <li>{l}</li>)}
+          </ul>
+        </div>
+        <div class="card">
+          <span class="sec-num">15</span>
+          <h2>选购建议</h2>
+          <p class="body-text" style="margin-bottom:0;">{airport.buyingAdvice}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 16. 常见问题 -->
+    <section class="detail-section">
+      <div class="section-kicker">16 · FAQ</div>
+      <h2 class="section-title" style="font-size:1.45rem;margin-bottom:1rem;">{airport.name} 常见问题</h2>
+      <div class="faq-list">
+        {airport.faqs.map((f) => (
+          <details class="faq-item" open>
+            <summary>{f.q}</summary>
+            <div class="faq-answer">{f.a}</div>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- 17. 官方注册入口 -->
+    <section class="detail-section">
+      <div class="register-banner">
+        <div>
+          <span class="badge badge-orange">17 · 官方注册入口</span>
+          <h2 style="color:#FAF8F4;margin:0.6rem 0 0.35rem;">注册 {airport.name}（{airport.englishName}）</h2>
+          <p style="color:#94A3B8;margin:0;font-size:0.9rem;">
+            注册链接参数：<code>{airport.registrationCode}</code> · 套餐参考优惠码：<code>{airport.couponCode}</code>（两者分开使用，以结算页实时提示为准）。
+          </p>
+        </div>
+        <a
+          href={airport.officialRegisterUrl}
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+          class="btn btn-primary"
+        >
+          立即前往官网注册 ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- 18. 相关文章与其他品牌 -->
+    <section class="detail-section">
+      <div class="section-kicker">18 · RELATED READING</div>
+      <h2 class="section-title" style="font-size:1.45rem;margin-bottom:1rem;">相关教程与其他机场档案</h2>
+      <div class="grid-4" style="margin-bottom:1.25rem;">
+        {otherAirports.map((b) => (
+          <a href={`/airports/${b.slug}/`} class="card card-interactive related-brand-card">
+            <div style="display:flex;align-items:center;gap:0.65rem;margin-bottom:0.45rem;">
+              <img src={b.logo} alt={`${b.name} Logo`} width="32" height="32" style="object-fit:contain;border-radius:7px;" />
+              <div>
+                <strong style="display:block;font-size:0.95rem;">{b.name}</strong>
+                <span style="font-size:0.75rem;color:var(--accent-orange);font-family:var(--font-mono);">{b.lowestMonthlyPrice}</span>
+              </div>
+            </div>
+            <span style="font-size:0.8rem;color:var(--ink-muted);">{b.routeType}</span>
+          </a>
+        ))}
+      </div>
+      <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
+        <a href="/jichang-taocan/" class="btn btn-outline btn-sm">查看 12 家完整套餐对比</a>
+        <a href="/jichang-paihangbang/" class="btn btn-outline btn-sm">返回机场排行榜</a>
+        <a href="/guides/clash-verge-rev-dingyue-daoru/" class="btn btn-outline btn-sm">订阅导入教程</a>
+        <a href="/guzhang-paicha/" class="btn btn-outline btn-sm">连接故障排查</a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .brand-hero {
+    background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-base) 100%);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 2.25rem 0 2.5rem;
+  }
+
+  .hero-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 275px;
+    gap: 1.75rem;
+    align-items: center;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .hero-brand-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .hero-logo-box {
+    width: 82px;
+    height: 82px;
+    border-radius: 16px;
+    background: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .hero-logo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .brand-h1 {
+    font-size: clamp(1.5rem, 2.7vw, 2.15rem);
+    font-weight: 900;
+    margin-bottom: 0.45rem;
+  }
+
+  .brand-positioning {
+    color: var(--ink-muted);
+    font-size: 0.96rem;
+    margin: 0;
+  }
+
+  .hero-cta-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.15rem;
+    text-align: center;
+  }
+
+  .hero-price-label {
+    font-size: 0.78rem;
+    color: var(--ink-subtle);
+  }
+
+  .hero-price-val {
+    font-family: var(--font-mono);
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: var(--accent-orange);
+    margin: 0.25rem 0;
+  }
+
+  .hero-coupon-line {
+    font-size: 0.82rem;
+    color: var(--ink-body);
+    margin-bottom: 0.85rem;
+  }
+
+  .hero-coupon-line code {
+    background: var(--bg-card);
+    padding: 0.12rem 0.4rem;
+    border-radius: 5px;
+    color: var(--accent-orange);
+    font-weight: 700;
+  }
+
+  .detail-body {
+    padding-top: 2.25rem;
+    padding-bottom: 3rem;
+  }
+
+  .detail-section {
+    margin-bottom: 2.25rem;
+  }
+
+  .sec-num {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--accent-orange);
+    display: inline-block;
+    margin-bottom: 0.35rem;
+  }
+
+  .detail-section h2 {
+    font-size: 1.22rem;
+    font-weight: 800;
+    margin-bottom: 0.75rem;
+  }
+
+  .body-text {
+    font-size: 0.94rem;
+    color: var(--ink-body);
+    line-height: 1.78;
+  }
+
+  .kv-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .kv-grid > div {
+    background: var(--bg-surface);
+    border-radius: var(--radius-xs);
+    padding: 0.55rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .kv-grid span {
+    font-size: 0.74rem;
+    color: var(--ink-subtle);
+  }
+
+  .kv-grid strong {
+    font-size: 0.86rem;
+    color: var(--ink-strong);
+  }
+
+  .plans-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .plans-head,
+  .plan-item-row {
+    display: grid;
+    grid-template-columns: 2fr repeat(5, minmax(0, 1fr)) 1.5fr;
+    gap: 0.65rem;
+    padding: 0.85rem 1.1rem;
+    align-items: center;
+  }
+
+  .plans-head {
+    background: var(--bg-surface);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ink-subtle);
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  .plan-item-row {
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 0.88rem;
+  }
+
+  .plan-item-row:last-child {
+    border-bottom: none;
+  }
+
+  .p-name strong {
+    display: block;
+    color: var(--ink-strong);
+  }
+
+  .p-cond,
+  .p-note {
+    display: block;
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+  }
+
+  .p-conflict {
+    display: block;
+    font-size: 0.75rem;
+    color: #B45309;
+    margin-top: 0.2rem;
+    font-weight: 600;
+  }
+
+  .p-cell {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--ink-strong);
+    font-size: 0.84rem;
+    word-break: break-word;
+  }
+
+  .p-traffic {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.8rem;
+  }
+
+  .p-traffic span {
+    color: var(--ink-muted);
+    font-size: 0.74rem;
+  }
+
+  .detail-list {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.45rem;
+    font-size: 0.92rem;
+  }
+
+  .service-notes {
+    margin-top: 0.85rem;
+    padding-top: 0.85rem;
+    border-top: 1px dashed var(--border-subtle);
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .register-banner {
+    background: var(--bg-dark);
+    color: var(--ink-inverse);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  .register-banner code {
+    color: #FF8758;
+    font-weight: 700;
+  }
+
+  @media (max-width: 960px) {
+    .hero-card {
+      grid-template-columns: 1fr;
+    }
+    .plans-head {
+      display: none;
+    }
+    .plan-item-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+    .p-name,
+    .p-traffic {
+      grid-column: 1 / -1;
+    }
+    .p-cell,
+    .p-traffic {
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xs);
+      padding: 0.45rem 0.6rem;
+    }
+    .p-cell::before,
+    .p-traffic::before {
+      content: attr(data-label);
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      color: var(--ink-subtle);
+      margin-bottom: 0.15rem;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .hero-brand-left {
+      flex-direction: column;
+    }
+    .kv-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

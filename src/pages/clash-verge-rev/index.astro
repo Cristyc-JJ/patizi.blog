@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { CLIENT_SOFTWARES } from '../../data/clients';
+
+const client = CLIENT_SOFTWARES.find((c) => c.slug === 'clash-verge-rev')!;
+---
+
+<BaseLayout
+  title="Clash Verge Rev 专题：2026 下载、订阅导入、规则模式与 TUN 教程大全"
+  description="Clash Verge Rev 中文完整专题：涵盖 Windows/macOS/Linux 官方安全下载、订阅导入、Rule 规则分流与 TUN 虚拟网卡模式实战教程。"
+  canonicalPath="/clash-verge-rev/"
+>
+  <PageHeader
+    kicker="CLIENT HUB · CLASH VERGE REV"
+    title="Clash Verge Rev 专题与全套教程"
+    description={client.tagline}
+    breadcrumbs={[{ label: '软件客户端', href: '/tizi-ruanjian/' }, { label: 'Clash Verge Rev' }]}
+    badges={[client.license, client.coreEngine, client.difficulty]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="card" style="margin-bottom:2rem;">
+        <h2 style="font-size:1.25rem;margin-bottom:0.75rem;">核心亮点与安全渠道</h2>
+        <ul style="padding-left:1.25rem;display:grid;gap:0.45rem;margin-bottom:1rem;">
+          {client.highlights.map((h) => <li>{h}</li>)}
+        </ul>
+        <p style="font-size:0.88rem;color:#B45309;margin-bottom:1rem;"><strong>安全提示：</strong>{client.caution}</p>
+        <a href={client.officialUrl} target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary btn-sm">前往官方 GitHub 仓库 ↗</a>
+      </div>
+
+      <h2 class="section-title" style="font-size:1.45rem;margin-bottom:1.15rem;">Clash Verge Rev 四步实战教程</h2>
+      <div class="grid-2">
+        <a href="/guides/clash-verge-rev-rumen/" class="card card-interactive">
+          <span class="badge badge-orange">第 1 课</span>
+          <h3 style="margin:0.55rem 0 0.35rem;">Clash Verge Rev 入门与下载安装</h3>
+          <p style="font-size:0.88rem;color:var(--ink-muted);margin:0;">区分系统架构安装包、界面功能详解与首次系统代理连接。</p>
+        </a>
+        <a href="/guides/clash-verge-rev-dingyue-daoru/" class="card card-interactive">
+          <span class="badge badge-sky">第 2 课</span>
+          <h3 style="margin:0.55rem 0 0.35rem;">机场订阅导入与自动更新</h3>
+          <p style="font-size:0.88rem;color:var(--ink-muted);margin:0;">URL 导入、本地 YAML 导入及常见解析报错修复。</p>
+        </a>
+        <a href="/guides/clash-verge-rev-guize-moshi/" class="card card-interactive">
+          <span class="badge badge-cyan">第 3 课</span>
+          <h3 style="margin:0.55rem 0 0.35rem;">规则模式（Rule）与国内外分流</h3>
+          <p style="font-size:0.88rem;color:var(--ink-muted);margin:0;">Rule / Global / Direct 差异及 AI 独立节点分组技巧。</p>
+        </a>
+        <a href="/guides/clash-verge-rev-tun-moshi/" class="card card-interactive">
+          <span class="badge badge-emerald">第 4 课</span>
+          <h3 style="margin:0.55rem 0 0.35rem;">TUN 虚拟网卡模式与权限排错</h3>
+          <p style="font-size:0.88rem;color:var(--ink-muted);margin:0;">安装服务模式，让终端命令行与桌面应用稳定走代理。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,633 @@
+---
+import { AIRPORTS, TOP_THREE_AIRPORTS } from '../data/airports';
+
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface RelatedLink {
+  title: string;
+  href: string;
+}
+
+interface Props {
+  headings?: Heading[];
+  relatedLinks?: RelatedLink[];
+  category?: string;
+}
+
+const { headings = [], relatedLinks = [], category = '' } = Astro.props;
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const restAirports = AIRPORTS.slice(3);
+
+const topicEntries = [
+  { label: '梯子推荐排行榜', href: '/tizi-paihangbang/' },
+  { label: '机场推荐排行榜', href: '/jichang-paihangbang/' },
+  { label: '12家机场品牌库', href: '/brands/' },
+  { label: '机场套餐价格比较', href: '/jichang-taocan/' },
+  { label: '梯子软件推荐', href: '/tizi-ruanjian/' },
+  { label: 'Clash Verge Rev 教程', href: '/clash-verge-rev/' },
+  { label: 'AI 网络使用指南', href: '/ai-wangluo/', secondary: true },
+];
+---
+
+<aside class="article-sidebar" aria-label="文章侧边栏与机场推荐榜">
+  <!-- 模块 01：本文目录（可折叠 + 滚动高亮） -->
+  {tocHeadings.length > 0 && (
+    <details class="sb-card sb-toc" open>
+      <summary class="sb-head">
+        <span class="sb-kicker">01</span>
+        <span class="sb-title">本文目录</span>
+      </summary>
+      <ul class="toc-list" data-toc-list>
+        {tocHeadings.map((h) => (
+          <li class:list={['toc-item', { 'toc-sub': h.depth === 3 }]}>
+            <a href={`#${h.slug}`} data-toc-link={h.slug}>{h.text}</a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  )}
+
+  <!-- 模块 02：爬梯子 · 12家机场推荐榜（固定顺序 + 攀爬路线编号） -->
+  <section class="sb-card sb-ranking">
+    <div class="sb-head-static">
+      <div>
+        <span class="sb-kicker">02 · CLIMBING RANK</span>
+        <h2 class="sb-title">爬梯子 · 12家机场推荐榜</h2>
+      </div>
+      <span class="badge badge-lime" style="font-size:0.68rem;">固定顺序</span>
+    </div>
+
+    <!-- 前三家重点突出 -->
+    <div class="sb-top3">
+      {TOP_THREE_AIRPORTS.map((b) => (
+        <div class:list={['sb-top-row', { 'is-first': b.ranking === 1 }]}>
+          <div class="sb-rank-line">
+            <span class:list={['sb-rank-dot', { 'dot-1': b.ranking === 1, 'dot-2': b.ranking === 2, 'dot-3': b.ranking === 3 }]}>
+              0{b.ranking}
+            </span>
+          </div>
+          <div class="sb-top-main">
+            <div class="sb-top-head">
+              <img src={b.logo} alt={`${b.name} Logo`} width="28" height="28" class="sb-logo" />
+              <div class="sb-brand-txt">
+                <a href={`/airports/${b.slug}/`} class="sb-brand-name">{b.name}</a>
+                <span class="sb-badge-mini">{b.recommendationBadge}</span>
+              </div>
+              <span class="sb-price">{b.lowestMonthlyPrice.replace(' / 月起', '/月')}</span>
+            </div>
+            <div class="sb-sub-spec">{b.representativeTraffic} · {b.routeType}</div>
+            <div class="sb-row-btns">
+              <a href={`/airports/${b.slug}/`} class="sb-btn-outline">评测</a>
+              <a
+                href={b.officialRegisterUrl}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                class:list={['sb-btn-go', { 'sb-btn-primary': b.ranking === 1 }]}
+              >
+                官方注册 ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- 04–12 紧凑排行 -->
+    <div class="sb-rest-list">
+      {restAirports.map((b) => (
+        <div class="sb-compact-row">
+          <span class="sb-c-num">{String(b.ranking).padStart(2, '0')}</span>
+          <img src={b.logo} alt={`${b.name} Logo`} width="22" height="22" class="sb-c-logo" loading="lazy" />
+          <div class="sb-c-info">
+            <a href={`/airports/${b.slug}/`} class="sb-c-name">{b.name}</a>
+            <span class="sb-c-meta">{b.lowestMonthlyPrice.replace('（原价 ¥', ' 原¥').replace('）', '').replace(' / 月起', '/月')}</span>
+          </div>
+          <a
+            href={b.officialRegisterUrl}
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            class="sb-c-reg"
+            title={`前往 ${b.name} 官方注册`}
+          >
+            进入 ↗
+          </a>
+        </div>
+      ))}
+    </div>
+
+    <a href="/jichang-paihangbang/" class="sb-all-link">查看全部 12 家机场排行榜 →</a>
+  </section>
+
+  <!-- 模块 03：热门机场 · 快捷入口 -->
+  <section class="sb-card sb-quick-reg">
+    <div class="sb-head-static" style="margin-bottom:0.65rem;">
+      <div>
+        <span class="sb-kicker">03 · QUICK ACCESS</span>
+        <h2 class="sb-title">热门机场 · 快捷入口</h2>
+      </div>
+    </div>
+    <div class="sb-quick-top3">
+      {TOP_THREE_AIRPORTS.map((b) => (
+        <a
+          href={b.officialRegisterUrl}
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+          class:list={['sb-q-btn', { 'sb-q-first': b.ranking === 1 }]}
+        >
+          <span><strong>0{b.ranking} {b.name}</strong></span>
+          <span>立即进入 ↗</span>
+        </a>
+      ))}
+    </div>
+    <details class="sb-more-reg">
+      <summary>展开其余 9 家机场快捷入口</summary>
+      <div class="sb-more-grid">
+        {restAirports.map((b) => (
+          <a href={b.officialRegisterUrl} target="_blank" rel="noopener noreferrer nofollow">
+            {b.name} ↗
+          </a>
+        ))}
+      </div>
+    </details>
+  </section>
+
+  <!-- 模块 04：相关文章推荐 -->
+  {relatedLinks.length > 0 && (
+    <section class="sb-card">
+      <div class="sb-head-static" style="margin-bottom:0.65rem;">
+        <div>
+          <span class="sb-kicker">04 · RELATED{category ? ` · ${category}` : ''}</span>
+          <h2 class="sb-title">相关文章推荐</h2>
+        </div>
+      </div>
+      <ul class="sb-link-list">
+        {relatedLinks.map((link) => (
+          <li><a href={link.href}>{link.title}</a></li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <!-- 模块 05：热门专题入口 -->
+  <section class="sb-card">
+    <div class="sb-head-static" style="margin-bottom:0.65rem;">
+      <div>
+        <span class="sb-kicker">05 · HOT TOPICS</span>
+        <h2 class="sb-title">热门专题入口</h2>
+      </div>
+    </div>
+    <ul class="sb-topic-list">
+      {topicEntries.map((t) => (
+        <li>
+          <a href={t.href} class:list={[{ 'is-secondary': t.secondary }]}>{t.label} →</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</aside>
+
+<script>
+  // Active TOC highlight on scroll
+  const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
+  if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+    const headingEls = tocLinks
+      .map((a) => document.getElementById(a.dataset.tocLink || ''))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            tocLinks.forEach((a) => a.classList.toggle('is-active', a.dataset.tocLink === id));
+          }
+        });
+      },
+      { rootMargin: '-88px 0px -65% 0px', threshold: 0 }
+    );
+    headingEls.forEach((el) => observer.observe(el));
+  }
+</script>
+
+<style>
+  .article-sidebar {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .sb-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.05rem;
+    box-shadow: var(--shadow-xs);
+    min-width: 0;
+  }
+
+  .sb-head,
+  .sb-head-static {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-bottom: 0.6rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .sb-head {
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .sb-head::-webkit-details-marker {
+    display: none;
+  }
+
+  .sb-head::after {
+    content: '−';
+    font-family: var(--font-mono);
+    color: var(--accent-ridge);
+    margin-left: auto;
+    font-weight: 800;
+  }
+
+  .sb-toc:not([open]) .sb-head {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .sb-toc:not([open]) .sb-head::after {
+    content: '+';
+  }
+
+  .sb-kicker {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 800;
+    color: var(--accent-ridge);
+    letter-spacing: 0.06em;
+  }
+
+  .sb-title {
+    font-size: 0.94rem;
+    font-weight: 900;
+    color: var(--ink-strong);
+    margin: 0;
+  }
+
+  /* 01 TOC */
+  .toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.35rem;
+    max-height: 36vh;
+    overflow-y: auto;
+  }
+
+  .toc-item a {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    padding: 0.22rem 0.45rem;
+    border-left: 2px solid transparent;
+    border-radius: 0 5px 5px 0;
+    line-height: 1.4;
+  }
+
+  .toc-item a:hover,
+  .toc-item a.is-active {
+    color: var(--ink-strong);
+    background: var(--accent-lime-soft);
+    border-left-color: var(--accent-orange);
+    font-weight: 700;
+  }
+
+  .toc-sub {
+    padding-left: 0.7rem;
+  }
+
+  /* 02 Ranking */
+  .sb-top3 {
+    display: grid;
+    gap: 0.65rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .sb-top-row {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 0.5rem;
+    padding: 0.65rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg-base);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .sb-top-row.is-first {
+    background: #FFF7F4;
+    border: 1.5px solid var(--accent-orange);
+  }
+
+  .sb-rank-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .sb-rank-dot {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 900;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .dot-1 { background: var(--accent-orange); color: #fff; }
+  .dot-2 { background: var(--accent-lime); color: var(--ink-strong); }
+  .dot-3 { background: var(--accent-ridge); color: #fff; }
+
+  .sb-top-main {
+    min-width: 0;
+  }
+
+  .sb-top-head {
+    display: flex;
+    align-items: center;
+    gap: 0.42rem;
+    margin-bottom: 0.28rem;
+  }
+
+  .sb-logo {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+    border-radius: 6px;
+    background: #fff;
+    border: 1px solid var(--border-subtle);
+    padding: 2px;
+    flex-shrink: 0;
+  }
+
+  .sb-brand-txt {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .sb-brand-name {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 900;
+    color: var(--ink-strong);
+    line-height: 1.15;
+  }
+
+  .sb-brand-name:hover {
+    color: var(--accent-orange);
+  }
+
+  .sb-badge-mini {
+    font-size: 0.64rem;
+    color: var(--accent-ridge);
+    font-weight: 700;
+  }
+
+  .sb-price {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 900;
+    color: var(--accent-orange);
+    white-space: nowrap;
+  }
+
+  .sb-sub-spec {
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+    margin-bottom: 0.42rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sb-row-btns {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 0.35rem;
+  }
+
+  .sb-btn-outline,
+  .sb-btn-go {
+    text-align: center;
+    font-size: 0.73rem;
+    font-weight: 800;
+    padding: 0.3rem 0.4rem;
+    border-radius: 6px;
+  }
+
+  .sb-btn-outline {
+    background: #fff;
+    border: 1px solid var(--border-strong);
+    color: var(--ink-strong);
+  }
+
+  .sb-btn-go {
+    background: var(--bg-dark);
+    color: #fff;
+  }
+
+  .sb-btn-primary {
+    background: var(--accent-orange);
+  }
+
+  /* 04-12 Compact Rows */
+  .sb-rest-list {
+    display: grid;
+    gap: 0.32rem;
+    padding-top: 0.55rem;
+    border-top: 1px dashed var(--border-subtle);
+    margin-bottom: 0.7rem;
+  }
+
+  .sb-compact-row {
+    display: flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.32rem 0.38rem;
+    border-radius: 6px;
+    font-size: 0.78rem;
+  }
+
+  .sb-compact-row:hover {
+    background: var(--bg-surface-soft);
+  }
+
+  .sb-c-num {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: var(--ink-subtle);
+    width: 18px;
+    flex-shrink: 0;
+  }
+
+  .sb-c-logo {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    border-radius: 4px;
+    background: #fff;
+    border: 1px solid var(--border-subtle);
+    padding: 1px;
+    flex-shrink: 0;
+  }
+
+  .sb-c-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 0.3rem;
+    overflow: hidden;
+  }
+
+  .sb-c-name {
+    font-weight: 800;
+    color: var(--ink-strong);
+    white-space: nowrap;
+  }
+
+  .sb-c-name:hover {
+    color: var(--accent-orange);
+  }
+
+  .sb-c-meta {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sb-c-reg {
+    font-size: 0.71rem;
+    font-weight: 800;
+    color: var(--accent-ridge);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .sb-c-reg:hover {
+    color: var(--accent-orange);
+  }
+
+  .sb-all-link {
+    display: block;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 0.5rem;
+    border-radius: var(--radius-xs);
+    background: var(--accent-lime);
+    color: var(--ink-strong);
+  }
+
+  /* 03 Quick Register */
+  .sb-quick-top3 {
+    display: grid;
+    gap: 0.42rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .sb-q-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.52rem 0.72rem;
+    border-radius: var(--radius-xs);
+    background: var(--bg-dark);
+    color: #FFFFFF;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .sb-q-first {
+    background: var(--accent-orange);
+  }
+
+  .sb-more-reg summary {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent-ridge);
+    cursor: pointer;
+    padding: 0.3rem 0;
+  }
+
+  .sb-more-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.35rem;
+    margin-top: 0.45rem;
+  }
+
+  .sb-more-grid a {
+    font-size: 0.73rem;
+    font-weight: 700;
+    text-align: center;
+    padding: 0.32rem 0.25rem;
+    border-radius: 5px;
+    background: var(--bg-surface-soft);
+    color: var(--ink-strong);
+  }
+
+  .sb-more-grid a:hover {
+    background: var(--accent-lime-soft);
+    color: var(--accent-orange);
+  }
+
+  /* 04 & 05 Lists */
+  .sb-link-list,
+  .sb-topic-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.42rem;
+  }
+
+  .sb-link-list a,
+  .sb-topic-list a {
+    display: block;
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: var(--ink-body);
+    padding: 0.42rem 0.6rem;
+    border-radius: 6px;
+    background: var(--bg-base);
+    line-height: 1.4;
+  }
+
+  .sb-link-list a:hover,
+  .sb-topic-list a:hover {
+    background: var(--accent-lime-soft);
+    color: var(--ink-strong);
+  }
+
+  .sb-topic-list a.is-secondary {
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+</style>

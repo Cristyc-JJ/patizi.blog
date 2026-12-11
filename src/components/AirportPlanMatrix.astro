@@ -1,0 +1,306 @@
+---
+import { AIRPORTS, TOTAL_AIRPORT_PLANS_COUNT } from '../data/airports';
+
+interface Props {
+  limitPerBrand?: number;
+}
+const { limitPerBrand } = Astro.props;
+---
+
+<div class="plan-matrix-wrap">
+  <div class="matrix-meta-bar">
+    <span>共收录 <strong>12</strong> 家机场品牌、<strong>{TOTAL_AIRPORT_PLANS_COUNT}</strong> 条公开套餐记录</span>
+    <span>固定周期顺序：月付 → 季付 → 半年付 → 年付 → 一次性（无对应周期标「—」）</span>
+  </div>
+
+  <!-- 桌面端：全宽无横向滚动分组矩阵 -->
+  <div class="brand-plan-groups">
+    {AIRPORTS.map((brand) => {
+      const plans = limitPerBrand ? brand.plans.slice(0, limitPerBrand) : brand.plans;
+      return (
+        <section class="brand-plan-group">
+          <div class="group-header">
+            <div class="group-brand-id">
+              <span class="group-rank">#{String(brand.ranking).padStart(2, '0')}</span>
+              <div class="group-logo">
+                <img src={brand.logo} alt={`${brand.name} Logo`} width="34" height="34" loading="lazy" />
+              </div>
+              <div>
+                <h3 class="group-name">
+                  <a href={`/airports/${brand.slug}/`}>{brand.name}</a>
+                  <span class="group-en">{brand.englishName}</span>
+                </h3>
+                <div class="group-route">{brand.routeType} · 参考优惠码 <code>{brand.couponCode}</code></div>
+              </div>
+            </div>
+            <div class="group-actions">
+              <a href={`/airports/${brand.slug}/`} class="btn btn-outline btn-sm">品牌评测</a>
+              <a
+                href={brand.officialRegisterUrl}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                class="btn btn-dark btn-sm"
+              >
+                官方注册 ↗
+              </a>
+            </div>
+          </div>
+
+          {brand.priceConflictWarning && (
+            <div class="conflict-bar">
+              <strong>价格待核对提醒：</strong>{brand.priceConflictWarning}
+            </div>
+          )}
+
+          <div class="plan-rows-header" aria-hidden="true">
+            <span>套餐名称</span>
+            <span>月付</span>
+            <span>季付</span>
+            <span>半年付</span>
+            <span>年付</span>
+            <span>一次性</span>
+            <span>流量 / 倍率</span>
+          </div>
+
+          <div class="plan-rows">
+            {plans.map((p) => (
+              <div class="plan-row">
+                <div class="cell-name">
+                  <strong>{p.name}</strong>
+                  <span class="cell-sub">{p.condition}</span>
+                </div>
+                <div class="cell-price" data-label="月付">{p.monthly}</div>
+                <div class="cell-price" data-label="季付">{p.quarterly}</div>
+                <div class="cell-price" data-label="半年付">{p.halfYear}</div>
+                <div class="cell-price" data-label="年付">{p.yearly}</div>
+                <div class="cell-price" data-label="一次性">{p.oneTime}</div>
+                <div class="cell-traffic" data-label="流量 / 倍率">
+                  <strong>{p.traffic}</strong>
+                  <span>倍率：{p.multiplier}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</div>
+
+<style>
+  .matrix-meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.65rem;
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .brand-plan-groups {
+    display: grid;
+    gap: 1.15rem;
+  }
+
+  .brand-plan-group {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-xs);
+  }
+
+  .group-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .group-brand-id {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .group-rank {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--accent-orange);
+    background: var(--accent-orange-soft);
+    padding: 0.2rem 0.45rem;
+    border-radius: 6px;
+  }
+
+  .group-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    background: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .group-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .group-name {
+    font-size: 1.04rem;
+    font-weight: 800;
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+
+  .group-name a:hover {
+    color: var(--accent-orange);
+  }
+
+  .group-en {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--ink-subtle);
+  }
+
+  .group-route {
+    font-size: 0.79rem;
+    color: var(--ink-muted);
+  }
+
+  .group-route code {
+    color: var(--accent-orange);
+    font-weight: 700;
+  }
+
+  .group-actions {
+    display: flex;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+
+  .conflict-bar {
+    background: #FEF3C7;
+    color: #92400E;
+    font-size: 0.81rem;
+    padding: 0.58rem 1.15rem;
+    border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+  }
+
+  .plan-rows-header {
+    display: grid;
+    grid-template-columns: 2fr repeat(5, minmax(0, 1fr)) 1.45fr;
+    gap: 0.65rem;
+    padding: 0.62rem 1.15rem;
+    background: var(--bg-base);
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink-subtle);
+  }
+
+  .plan-row {
+    display: grid;
+    grid-template-columns: 2fr repeat(5, minmax(0, 1fr)) 1.45fr;
+    gap: 0.65rem;
+    padding: 0.85rem 1.15rem;
+    border-bottom: 1px solid var(--border-subtle);
+    align-items: center;
+    font-size: 0.88rem;
+  }
+
+  .plan-row:last-child {
+    border-bottom: none;
+  }
+
+  .cell-name strong {
+    display: block;
+    color: var(--ink-strong);
+    font-size: 0.92rem;
+  }
+
+  .cell-sub {
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+  }
+
+  .cell-price {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--ink-strong);
+    font-size: 0.84rem;
+    word-break: break-word;
+  }
+
+  .cell-traffic {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.82rem;
+  }
+
+  .cell-traffic span {
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+  }
+
+  /* 移动端：无横向滚动条，切换为分组卡片网格 */
+  @media (max-width: 960px) {
+    .plan-rows-header {
+      display: none;
+    }
+
+    .plan-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+      padding: 0.95rem 1rem;
+    }
+
+    .cell-name {
+      grid-column: 1 / -1;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px dashed var(--border-subtle);
+    }
+
+    .cell-price,
+    .cell-traffic {
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xs);
+      padding: 0.45rem 0.6rem;
+    }
+
+    .cell-price::before,
+    .cell-traffic::before {
+      content: attr(data-label);
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--ink-subtle);
+      margin-bottom: 0.15rem;
+    }
+
+    .cell-traffic {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

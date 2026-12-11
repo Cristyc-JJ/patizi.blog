@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#FAF8F4"/>
+  <rect x="40" y="40" width="1120" height="550" rx="28" fill="#F2EFE9" stroke="#E5DFD5" stroke-width="2"/>
+  <path d="M720 480 H820 V380 H920 V280 H1020 V180" stroke="#F05A22" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M720 480 L1020 180" stroke="#0EA5E9" stroke-width="3" stroke-dasharray="8 8"/>
+  <circle cx="720" cy="480" r="10" fill="#182230"/>
+  <circle cx="820" cy="380" r="10" fill="#F05A22"/>
+  <circle cx="920" cy="280" r="10" fill="#0EA5E9"/>
+  <circle cx="1020" cy="180" r="14" fill="#F05A22"/>
+  <rect x="96" y="120" width="84" height="84" rx="20" fill="#182230"/>
+  <path d="M116 184H129V171H142V158H156" stroke="#FAF8F4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M116 184V146C116 143 118 140 122 140H143C150 140 156 146 156 153V158" stroke="#F05A22" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="156" cy="158" r="6" fill="#0EA5E9"/>
+  <text x="200" y="160" fill="#182230" font-family="system-ui, sans-serif" font-size="38" font-weight="800">PATIZI · 爬梯子</text>
+  <text x="200" y="194" fill="#5A6577" font-family="system-ui, sans-serif" font-size="20" font-weight="500">patizi.blog</text>
+  <text x="96" y="295" fill="#182230" font-family="system-ui, sans-serif" font-size="52" font-weight="800">中文梯子推荐门户</text>
+  <text x="96" y="362" fill="#182230" font-family="system-ui, sans-serif" font-size="44" font-weight="700">机场评测与网络工具知识库</text>
+  <text x="96" y="435" fill="#5A6577" font-family="system-ui, sans-serif" font-size="24">看懂梯子 · 选对机场 · 找对软件 · 解决实际网络使用问题</text>
+  <rect x="96" y="476" width="144" height="40" rx="20" fill="#FFF1EB" stroke="#F05A22"/>
+  <text x="122" y="502" fill="#F05A22" font-family="system-ui, sans-serif" font-size="18" font-weight="700">梯子推荐</text>
+  <rect x="256" y="476" width="144" height="40" rx="20" fill="#E0F2FE" stroke="#0EA5E9"/>
+  <text x="282" y="502" fill="#0284C7" font-family="system-ui, sans-serif" font-size="18" font-weight="700">机场评测</text>
+  <rect x="416" y="476" width="164" height="40" rx="20" fill="#FFFFFF" stroke="#D6CEC1"/>
+  <text x="442" y="502" fill="#182230" font-family="system-ui, sans-serif" font-size="18" font-weight="700">客户端教程</text>
+</svg>

@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { CLIENT_SOFTWARES } from '../../data/clients';
+
+const client = CLIENT_SOFTWARES.find((c) => c.slug === 'mihomo')!;
+---
+
+<BaseLayout
+  title="Mihomo（原 Clash Meta）专题：核心架构、配置语法与分流规则"
+  description="Mihomo 核心中文知识与配置专题：了解 Mihomo 支持的现代协议、DNS Fake-IP、Sniffer 嗅探与图形客户端生态。"
+  canonicalPath="/mihomo/"
+>
+  <PageHeader
+    kicker="CLIENT HUB · MIHOMO CORE"
+    title="Mihomo（原 Clash Meta）专题"
+    description={client.tagline}
+    breadcrumbs={[{ label: '软件客户端', href: '/tizi-ruanjian/' }, { label: 'Mihomo' }]}
+    badges={[client.license, client.difficulty, '核心引擎']}
+  />
+
+  <section class="section">
+    <div class="container grid-2">
+      <div class="card">
+        <h2 style="font-size:1.2rem;margin-bottom:0.75rem;">为什么 2026 年都在用 Mihomo？</h2>
+        <ul style="padding-left:1.2rem;display:grid;gap:0.45rem;margin-bottom:1.1rem;">
+          {client.highlights.map((h) => <li>{h}</li>)}
+        </ul>
+        <a href={client.officialUrl} target="_blank" rel="noopener noreferrer nofollow" class="btn btn-outline btn-sm">官方 GitHub 仓库 ↗</a>
+      </div>
+      <div class="card">
+        <h2 style="font-size:1.2rem;margin-bottom:0.75rem;">推荐阅读与关联指南</h2>
+        <div style="display:grid;gap:0.65rem;">
+          <a href="/guides/mihomo-peizhi-zhinan/" class="btn btn-primary btn-sm">Mihomo 核心配置指南 →</a>
+          <a href="/knowledge/dns-jiexi-yu-fangxielou/" class="btn btn-dark btn-sm">Fake-IP 与 DNS 防泄露原理</a>
+          <a href="/clash-verge-rev/" class="btn btn-outline btn-sm">桌面图形端：Clash Verge Rev</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

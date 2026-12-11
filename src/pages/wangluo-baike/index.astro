@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+
+const knowledge = await getCollection('knowledge');
+---
+
+<BaseLayout
+  title="网络技术百科：代理协议、IPLC/IEPL、DNS 与流量倍率知识库"
+  description="爬梯子 PATIZI 网络技术知识库：用清晰易懂的编辑式讲解拆解梯子与机场区别、IPLC/IEPL 专线、代理协议、延迟丢包与 Fake-IP DNS。"
+  canonicalPath="/wangluo-baike/"
+>
+  <PageHeader
+    kicker="05 · NETWORK KNOWLEDGE BASE"
+    title="网络技术知识百科"
+    description="看懂底层概念，才能不再被营销话术牵着走。涵盖代理协议、专线架构、流量倍率、延迟丢包与 DNS 原理。"
+    breadcrumbs={[{ label: '教程与知识', href: '/jiaocheng/' }, { label: '网络技术百科' }]}
+    badges={[`收录词条：${knowledge.length} 篇`, '技术原理', '新手可读']}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-3">
+        {knowledge.map((item) => (
+          <a href={`/knowledge/${item.id}/`} class="card card-interactive" style="display:flex;flex-direction:column;gap:0.6rem;">
+            <span class="badge badge-sky" style="align-self:flex-start;">{item.data.category}</span>
+            <h2 style="font-size:1.08rem;font-weight:800;">{item.data.title}</h2>
+            <p style="font-size:0.87rem;color:var(--ink-muted);margin:0;flex:1;">{item.data.description}</p>
+            <span style="font-size:0.82rem;font-weight:700;color:var(--accent-orange);">阅读百科 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

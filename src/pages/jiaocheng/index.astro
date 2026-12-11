@@ -1,0 +1,63 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+
+const guides = await getCollection('guides');
+const pillar = guides.filter((g) => g.data.pillar);
+const others = guides.filter((g) => !g.data.pillar);
+---
+
+<BaseLayout
+  title="梯子使用教程与客户端配置大全"
+  description="爬梯子 PATIZI 教程中心：涵盖 5 大支柱指南、Clash Verge Rev / Shadowrocket / Mihomo / sing-box 客户端教程、全平台配置与场景指南。"
+  canonicalPath="/jiaocheng/"
+>
+  <PageHeader
+    kicker="05 · TUTORIALS & GUIDES"
+    title="梯子使用教程与全平台配置大全"
+    description="从零基础入门、订阅导入、规则分流到 TUN 虚拟网卡，全部步骤实操可落地。"
+    breadcrumbs={[{ label: '教程与知识' }]}
+    badges={[`收录指南：${guides.length} 篇`, '覆盖全平台', '持续更新']}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">PILLAR GUIDES</div>
+          <h2 class="section-title">五大核心支柱长文</h2>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:3rem;">
+        {pillar.map((p) => (
+          <a href={`/guides/${p.id}/`} class="card card-interactive" style="display:flex;flex-direction:column;gap:0.6rem;border-top:3px solid var(--accent-orange);">
+            <span class="badge badge-orange" style="align-self:flex-start;">核心支柱</span>
+            <h3 style="font-size:1.08rem;font-weight:800;">{p.data.title}</h3>
+            <p style="font-size:0.87rem;color:var(--ink-muted);margin:0;flex:1;">{p.data.description}</p>
+            <span style="font-size:0.82rem;font-weight:700;color:var(--accent-orange);">阅读长文 →</span>
+          </a>
+        ))}
+      </div>
+
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">ALL TUTORIALS</div>
+          <h2 class="section-title">客户端、选购与场景实战教程</h2>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        {others.map((p) => (
+          <a href={`/guides/${p.id}/`} class="card card-interactive" style="display:flex;flex-direction:column;gap:0.55rem;">
+            <span class="badge badge-sky" style="align-self:flex-start;">{p.data.category}</span>
+            <h3 style="font-size:1.02rem;font-weight:800;">{p.data.title}</h3>
+            <p style="font-size:0.86rem;color:var(--ink-muted);margin:0;flex:1;">{p.data.description}</p>
+            <span style="font-size:0.8rem;font-weight:700;color:var(--accent-orange);">查看教程 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

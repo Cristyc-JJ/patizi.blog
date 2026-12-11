@@ -1,0 +1,287 @@
+---
+import { AIRPORTS, RANKING_CATEGORIES } from '../data/airports';
+
+interface Props {
+  showCategoryTabs?: boolean;
+  boardId?: string;
+}
+
+const { showCategoryTabs = true, boardId = 'airport-board' } = Astro.props;
+---
+
+<div class="airport-board" id={boardId}>
+  {showCategoryTabs && (
+    <div class="cat-tabs" role="tablist" aria-label="机场分类筛选">
+      {RANKING_CATEGORIES.map((cat, idx) => (
+        <button
+          type="button"
+          class:list={['cat-tab', { active: idx === 0 }]}
+          data-cat={cat.key}
+          role="tab"
+          aria-selected={idx === 0 ? 'true' : 'false'}
+        >
+          {cat.label}
+        </button>
+      ))}
+    </div>
+  )}
+
+  <div class="airport-list-grid">
+    {AIRPORTS.map((brand) => (
+      <article
+        class:list={['card card-interactive airport-db-card', { 'is-top3': brand.ranking <= 3 }]}
+        data-tags={brand.routeTags.join(',')}
+      >
+        <div class="db-card-head">
+          <div class="db-logo-wrap">
+            <img
+              src={brand.logo}
+              alt={`${brand.name} (${brand.englishName}) 品牌 Logo`}
+              width="44"
+              height="44"
+              loading="lazy"
+            />
+          </div>
+          <div class="db-title-block">
+            <div class="db-badges">
+              <span class="db-rank">#{String(brand.ranking).padStart(2, '0')}</span>
+              <span class:list={['badge', brand.ranking === 1 ? 'badge-orange' : brand.ranking <= 3 ? 'badge-sky' : 'badge-neutral']}>
+                {brand.recommendationBadge}
+              </span>
+            </div>
+            <h3>
+              <a href={`/airports/${brand.slug}/`}>{brand.name}</a>
+              <span class="db-en">{brand.englishName}</span>
+            </h3>
+          </div>
+        </div>
+
+        <div class="db-specs">
+          <div>
+            <span>最低月付</span>
+            <strong class="db-price">{brand.lowestMonthlyPrice}</strong>
+          </div>
+          <div>
+            <span>代表流量</span>
+            <strong>{brand.representativeTraffic}</strong>
+          </div>
+          <div>
+            <span>线路架构</span>
+            <strong>{brand.routeType}</strong>
+          </div>
+          <div>
+            <span>倍率 / 优惠码</span>
+            <strong>{brand.multiplier.replace('（参考资料标注）', '')} · <code>{brand.couponCode}</code></strong>
+          </div>
+        </div>
+
+        <div class="db-card-foot">
+          <a href={`/airports/${brand.slug}/`} class="btn btn-outline btn-sm">详细评测</a>
+          <a
+            href={brand.officialRegisterUrl}
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            class="btn btn-dark btn-sm"
+          >
+            官方入口 ↗
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+</div>
+
+<script define:vars={{ boardId }}>
+  const root = document.getElementById(boardId);
+  if (root) {
+    const tabs = root.querySelectorAll('.cat-tab');
+    const cards = root.querySelectorAll('.airport-db-card');
+    const activate = (cat) => {
+      tabs.forEach((t) => {
+        const isMatch = t.getAttribute('data-cat') === cat;
+        t.classList.toggle('active', isMatch);
+        t.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+      });
+      cards.forEach((card) => {
+        const tags = (card.getAttribute('data-tags') || '').split(',');
+        card.style.display = cat === 'all' || tags.includes(cat) ? '' : 'none';
+      });
+    };
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => activate(tab.getAttribute('data-cat') || 'all'));
+    });
+    const hashCat = window.location.hash.replace('#', '');
+    if (hashCat && Array.from(tabs).some((t) => t.getAttribute('data-cat') === hashCat)) {
+      activate(hashCat);
+    }
+  }
+</script>
+
+<style>
+  .cat-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .cat-tab {
+    padding: 0.45rem 0.92rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-card);
+    color: var(--ink-body);
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.16s ease;
+  }
+
+  .cat-tab:hover {
+    border-color: var(--accent-orange);
+    color: var(--accent-orange);
+  }
+
+  .cat-tab.active {
+    background: var(--accent-orange);
+    border-color: var(--accent-orange);
+    color: #FFFFFF;
+  }
+
+  .airport-list-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .airport-db-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 1.2rem;
+  }
+
+  .airport-db-card.is-top3 {
+    border-color: rgba(240, 90, 34, 0.35);
+  }
+
+  .db-card-head {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .db-logo-wrap {
+    width: 48px;
+    height: 48px;
+    border-radius: 11px;
+    background: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .db-logo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .db-title-block {
+    min-width: 0;
+  }
+
+  .db-badges {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .db-rank {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: var(--accent-orange);
+  }
+
+  .db-title-block h3 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  .db-title-block h3 a:hover {
+    color: var(--accent-orange);
+  }
+
+  .db-en {
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    font-weight: 500;
+    color: var(--ink-subtle);
+  }
+
+  .db-specs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+    background: var(--bg-surface);
+    border-radius: var(--radius-sm);
+    padding: 0.7rem 0.8rem;
+    font-size: 0.8rem;
+  }
+
+  .db-specs > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+  }
+
+  .db-specs span {
+    font-size: 0.7rem;
+    color: var(--ink-subtle);
+  }
+
+  .db-specs strong {
+    color: var(--ink-strong);
+    font-size: 0.82rem;
+    line-height: 1.35;
+  }
+
+  .db-price {
+    font-family: var(--font-mono);
+    color: var(--accent-orange) !important;
+  }
+
+  .db-specs code {
+    color: var(--accent-orange);
+    font-weight: 700;
+  }
+
+  .db-card-foot {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  @media (max-width: 1024px) {
+    .airport-list-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 680px) {
+    .airport-list-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

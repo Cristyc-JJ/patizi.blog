@@ -1,15 +1,195 @@
 ---
-import BrandReviewLayout from '../../layouts/BrandReviewLayout.astro';
-import { AIRPORTS } from '../../data/airports';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { ALL_BRANDS, type BrandItem } from '../../data/brands';
 
-export function getStaticPaths() {
-  return AIRPORTS.map((brand) => ({
+export async function getStaticPaths() {
+  return ALL_BRANDS.map((brand) => ({
     params: { slug: brand.slug },
     props: { brand },
   }));
 }
 
-const { brand } = Astro.props;
+const { brand } = Astro.props as { brand: BrandItem };
+const isExternalUrl = brand.officialUrl.startsWith('http');
 ---
 
-<BrandReviewLayout brand={brand} />
+<BaseLayout
+  title={`${brand.name} 资料档案、套餐与协议参数`}
+  description={brand.summary}
+  canonicalPath={`/brands/${brand.slug}/`}
+>
+  <PageHeader
+    kicker={brand.type === 'airport' ? 'AIRPORT PROFILE' : 'VPN PROFILE'}
+    title={brand.name}
+    description={brand.summary}
+    breadcrumbs={[
+      { label: '品牌数据库', href: '/brands/' },
+      { label: brand.name },
+    ]}
+    badges={[brand.verificationLabel, `核对日期：${brand.verifiedAt}`, brand.type === 'airport' ? '机场分类' : 'VPN 分类']}
+  />
+
+  <section class="section">
+    <div class="container brand-detail-grid">
+      <div class="brand-main">
+        <div class="notice-box notice-orange" style="margin-bottom:1.5rem;">
+          <strong>实测与核验状态：</strong>{brand.testStatus}。资料来源：{brand.dataSource}。
+        </div>
+
+        <div class="card" style="margin-bottom:1.5rem;">
+          <h2 class="block-h2">核心技术与服务规格</h2>
+          <div class="spec-table">
+            <div class="spec-item"><span>品牌类型</span><strong>{brand.type === 'airport' ? '机场 / 代理线路模型' : '商业 VPN'}</strong></div>
+            <div class="spec-item"><span>线路结构</span><strong>{brand.lineType}</strong></div>
+            <div class="spec-item"><span>支持协议</span><strong>{brand.protocols.join('、')}</strong></div>
+            <div class="spec-item"><span>支持平台</span><strong>{brand.devices.join(' / ')}</strong></div>
+            <div class="spec-item"><span>设备限制</span><strong>{brand.deviceLimit}</strong></div>
+            <div class="spec-item"><span>优惠说明</span><strong>{brand.promoInfo}</strong></div>
+            <div class="spec-item"><span>退款政策</span><strong>{brand.refundPolicy}</strong></div>
+            <div class="spec-item"><span>核对时间</span><strong>{brand.verifiedAt}</strong></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:1.5rem;">
+          <h2 class="block-h2">套餐与计费信息</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>套餐 / 档位</th>
+                  <th>价格说明</th>
+                  <th>流量特征</th>
+                  <th>周期</th>
+                  <th>每 GB 成本</th>
+                </tr>
+              </thead>
+              <tbody>
+                {brand.plans.map((p) => (
+                  <tr>
+                    <td><strong>{p.name}</strong></td>
+                    <td>{p.price}</td>
+                    <td>{p.traffic}</td>
+                    <td>{p.cycle}</td>
+                    <td>{p.pricePerGB}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2 class="block-h2">公开优势与亮点</h2>
+            <ul class="bullet-list">
+              {brand.pros.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+          <div class="card">
+            <h2 class="block-h2">局限与注意事项</h2>
+            <ul class="bullet-list">
+              {brand.limitations.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <aside class="brand-side">
+        <div class="card">
+          <div class="side-avatar" style={`background:${brand.logoColor};`}>{brand.logoText}</div>
+          <h3 style="margin-top:0.85rem;">{brand.name}</h3>
+          <p style="font-size:0.86rem;color:var(--ink-muted);margin-top:0.4rem;">
+            适合人群：{brand.suitableFor.join('；')}
+          </p>
+          <div style="display:grid;gap:0.6rem;margin-top:1rem;">
+            {isExternalUrl ? (
+              <a href={brand.officialUrl} target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary">
+                访问官方网站 ↗
+              </a>
+            ) : (
+              <a href={brand.officialUrl} class="btn btn-primary">查看核验方法论</a>
+            )}
+            {brand.reviewSlug && (
+              <a href={brand.reviewSlug} class="btn btn-dark">阅读深度分析文章</a>
+            )}
+            <a href="/brands/" class="btn btn-outline">返回品牌数据库</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .brand-detail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .block-h2 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+  }
+
+  .spec-table {
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .spec-item {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 0.75rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px dashed var(--border-subtle);
+    font-size: 0.92rem;
+  }
+
+  .spec-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .spec-item span {
+    color: var(--ink-muted);
+  }
+
+  .bullet-list {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.92rem;
+    color: var(--ink-body);
+  }
+
+  .side-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    color: #fff;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+  }
+
+  .brand-side {
+    position: sticky;
+    top: calc(var(--header-h) + 20px);
+  }
+
+  @media (max-width: 920px) {
+    .brand-detail-grid {
+      grid-template-columns: 1fr;
+    }
+    .brand-side {
+      position: static;
+    }
+  }
+</style>

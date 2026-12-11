@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+
+const items = await getCollection('troubleshooting');
+---
+
+<BaseLayout
+  title="故障排查中心：梯子连接失败、节点超时、订阅报错与晚高峰卡顿"
+  description="爬梯子 PATIZI 故障排查中心：按本地网络、系统代理、订阅解析、DNS/TUN 与晚高峰线路 5 层结构快速定位并修复代理连接故障。"
+  canonicalPath="/guzhang-paicha/"
+>
+  <PageHeader
+    variant="troubleshoot"
+    kicker="06 · TROUBLESHOOTING CENTER"
+    title="网络与代理故障排查中心"
+    description="不要盲目重装软件。按「本地网络 → 系统时间与代理 → 订阅与内核 → DNS/TUN → 晚高峰线路」五层排查，5 分钟定位根因。"
+    breadcrumbs={[{ label: '故障排查' }]}
+    badges={['核心频道 06', '五层定位法', '立即可用']}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="card" style="background:var(--bg-dark);color:var(--ink-inverse);margin-bottom:2rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;">
+        <div>
+          <span class="badge badge-orange">总纲手册</span>
+          <h2 style="color:#FAF8F4;margin:0.55rem 0 0.35rem;">梯子使用与故障排查完整指南（五层排错法）</h2>
+          <p style="color:#94A3B8;margin:0;">一次梳理 90% 高频异常，附带防失联双保险习惯。</p>
+        </div>
+        <a href="/guides/tizi-shiyong-yu-guzhang-paicha-zhinan/" class="btn btn-primary btn-sm">阅读总纲手册 →</a>
+      </div>
+
+      <div class="grid-2">
+        {items.map((item) => (
+          <a href={`/troubleshooting/${item.id}/`} class="card card-interactive" style="display:flex;flex-direction:column;gap:0.55rem;">
+            <span class="badge badge-orange" style="align-self:flex-start;">{item.data.category}</span>
+            <h2 style="font-size:1.12rem;font-weight:800;">{item.data.title}</h2>
+            <p style="font-size:0.89rem;color:var(--ink-muted);margin:0;flex:1;">{item.data.description}</p>
+            <span style="font-size:0.83rem;font-weight:700;color:var(--accent-orange);">查看排错步骤 →</span>
+          </a>
+        ))}
+        <a href="/guides/clash-verge-rev-tun-moshi/" class="card card-interactive" style="display:flex;flex-direction:column;gap:0.55rem;">
+          <span class="badge badge-sky" style="align-self:flex-start;">TUN 虚拟网卡</span>
+          <h2 style="font-size:1.12rem;font-weight:800;">Clash Verge Rev TUN 模式无法启动与服务权限排查</h2>
+          <p style="font-size:0.89rem;color:var(--ink-muted);margin:0;flex:1;">解决 Windows 服务模式安装失败、终端不走代理与多虚拟网卡冲突。</p>
+          <span style="font-size:0.83rem;font-weight:700;color:var(--accent-orange);">查看排错步骤 →</span>
+        </a>
+        <a href="/knowledge/dns-jiexi-yu-fangxielou/" class="card card-interactive" style="display:flex;flex-direction:column;gap:0.55rem;">
+          <span class="badge badge-cyan" style="align-self:flex-start;">DNS 问题</span>
+          <h2 style="font-size:1.12rem;font-weight:800;">DNS 解析失败、DNS 污染与 Fake-IP 排错指南</h2>
+          <p style="font-size:0.89rem;color:var(--ink-muted);margin:0;flex:1;">解决节点能通却打不开网页、AI 地区识别错误与浏览器 DoH 冲突。</p>
+          <span style="font-size:0.83rem;font-weight:700;color:var(--accent-orange);">查看排错步骤 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

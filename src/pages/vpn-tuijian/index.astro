@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import BrandCard from '../../components/BrandCard.astro';
+import { VPN_BRANDS } from '../../data/brands';
+import { TOP_THREE_AIRPORTS } from '../../data/airports';
+---
+
+<BaseLayout
+  title="2026 VPN 推荐专区：开源透明商业 VPN 对比与适用边界"
+  description="爬梯子 PATIZI VPN 推荐专题：基于官方公开文档核对 Mullvad、Proton VPN、IVPN 与 Cloudflare WARP，客观说明隐私优势与中国大陆连通注意事项。"
+  canonicalPath="/vpn-tuijian/"
+>
+  <PageHeader
+    kicker="04 · VPN RECOMMENDATIONS"
+    title="2026 VPN推荐指南：VPN品牌、功能与使用场景对比"
+    description="聚焦开源客户端、第三方安全审计、清晰退款政策与定价透明度，同时如实提示跨境网络环境下的协议连通边界。"
+    breadcrumbs={[{ label: 'VPN 推荐' }]}
+    badges={['核心频道 03', '官方公开资料核对', '无虚构测速']}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2" style="margin-bottom:2.5rem;">
+        {VPN_BRANDS.map((brand) => (
+          <BrandCard brand={brand} />
+        ))}
+      </div>
+
+      <div id="compare">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">VPN COMPARISON TABLE</div>
+            <h2 class="section-title">主流商业 VPN 公开参数横向对比</h2>
+          </div>
+          <a href="/guides/vpn-tuijian-yu-xuanze-zhinan/" class="btn btn-primary btn-sm">阅读 VPN 选购支柱指南</a>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>VPN 品牌</th>
+                <th>核心协议</th>
+                <th>支持平台</th>
+                <th>设备上限（官方）</th>
+                <th>退款政策（官方）</th>
+                <th>档案</th>
+              </tr>
+            </thead>
+            <tbody>
+              {VPN_BRANDS.map((b) => (
+                <tr>
+                  <td><strong>{b.name}</strong></td>
+                  <td>{b.protocols.join(' / ')}</td>
+                  <td>{b.devices.slice(0, 5).join(' · ')}</td>
+                  <td>{b.deviceLimit}</td>
+                  <td>{b.refundPolicy}</td>
+                  <td><a href={`/brands/${b.slug}/`} style="color:var(--accent-orange);font-weight:700;">详情 →</a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 相关服务推荐：保留机场推荐入口，VPN 内容保持独立 -->
+      <div class="card" style="margin-top:2.5rem;background:var(--bg-surface-soft);">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+          <div>
+            <span class="badge badge-lime">相关服务参考</span>
+            <h2 style="font-size:1.25rem;margin-top:0.35rem;">如需国内外精细分流：同步参考 2026 机场排行榜</h2>
+          </div>
+          <a href="/jichang-paihangbang/" class="btn btn-dark btn-sm">查看全部 12 家机场 →</a>
+        </div>
+        <div class="grid-3">
+          {TOP_THREE_AIRPORTS.map((b) => (
+            <div class="card" style="padding:1rem;display:flex;flex-direction:column;gap:0.5rem;">
+              <div style="display:flex;align-items:center;gap:0.65rem;">
+                <img src={b.logo} alt={`${b.name} Logo`} width="34" height="34" style="object-fit:contain;border-radius:7px;border:1px solid var(--border-subtle);padding:3px;background:#fff;" />
+                <div>
+                  <strong>0{b.ranking} {b.name}</strong>
+                  <div style="font-size:0.76rem;color:var(--accent-orange);font-family:var(--font-mono);font-weight:800;">{b.lowestMonthlyPrice}</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:0.45rem;margin-top:auto;">
+                <a href={`/airports/${b.slug}/`} class="btn btn-outline btn-sm" style="flex:1;">评测</a>
+                <a href={b.officialRegisterUrl} target="_blank" rel="noopener noreferrer nofollow" class="btn btn-dark btn-sm" style="flex:1;">注册 ↗</a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

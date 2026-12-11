@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+
+const guides = await getCollection('guides');
+const buyingGuides = guides.filter((g) =>
+  ['选购指南', '设备选型', '场景指南', '机场专题', 'VPN 专题'].includes(g.data.category)
+);
+---
+
+<BaseLayout
+  title="选购指南合集：按预算、稳定性、设备与用途挑选梯子"
+  description="汇总爬梯子 PATIZI 全部选购方法文章：涵盖好用梯子、稳定梯子、便宜梯子、套餐价格计算、手机/电脑设备选型与多场景决策。"
+  canonicalPath="/xuangou-zhinan/"
+>
+  <PageHeader
+    kicker="SELECTION GUIDES"
+    title="全场景选购指南合集"
+    description="无论你是预算敏感的学生党、需要稳定晚高峰的远程办公者，还是多设备家庭用户，这里都有对应的客观选型方法。"
+    breadcrumbs={[{ label: '选购指南' }]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-3">
+        {buyingGuides.map((post) => (
+          <a href={`/guides/${post.id}/`} class="card card-interactive" style="display:flex;flex-direction:column;gap:0.6rem;">
+            <span class="badge badge-orange" style="align-self:flex-start;">{post.data.category}</span>
+            <h2 style="font-size:1.06rem;font-weight:800;">{post.data.title}</h2>
+            <p style="font-size:0.88rem;color:var(--ink-muted);margin:0;flex:1;">{post.data.description}</p>
+            <span style="font-size:0.82rem;font-weight:700;color:var(--accent-orange);">阅读指南 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

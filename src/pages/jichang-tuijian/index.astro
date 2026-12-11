@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import AirportTopThree from '../../components/AirportTopThree.astro';
+import AirportRankingBoard from '../../components/AirportRankingBoard.astro';
+import { TOTAL_AIRPORT_PLANS_COUNT } from '../../data/airports';
+---
+
+<BaseLayout
+  title="2026机场推荐排行榜：12家机场品牌评测与套餐价格对比 - 爬梯子"
+  description="爬梯子PATIZI机场推荐专题：固定主推边缘节点、极连云、光年梯，完整收录12家机场品牌档案、33条套餐价格、线路对比与月付/年付选购策略。"
+  canonicalPath="/jichang-tuijian/"
+>
+  <PageHeader
+    variant="airport"
+    kicker="02 · AIRPORT RECOMMENDATIONS"
+    title="2026机场推荐：12家机场品牌、线路与套餐全面对比"
+    description="固定主推顺序：边缘节点 → 极连云 → 光年梯，同步收录 12 家机场真实 Logo、33 条公开套餐与分类对比。"
+    breadcrumbs={[{ label: '机场推荐' }]}
+    badges={['12 家品牌已录入', `${TOTAL_AIRPORT_PLANS_COUNT} 条套餐记录`, '月付优先原则']}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">TOP 3 FEATURED</div>
+          <h2 class="section-title">三大主推机场（固定推荐顺序）</h2>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <a href="/jichang-taocan/" class="btn btn-primary btn-sm">33 条套餐完整对比</a>
+          <a href="/guides/jichang-tuijian-wanzheng-zhinan/" class="btn btn-outline btn-sm">机场选购指南</a>
+        </div>
+      </div>
+
+      <AirportTopThree />
+    </div>
+  </section>
+
+  <section class="section section-surface">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">12 AIRPORTS DATABASE</div>
+          <h2 class="section-title">12 家机场完整数据库与分类筛选</h2>
+        </div>
+      </div>
+      <AirportRankingBoard boardId="jichang-hub-board" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-2">
+      <div class="card" id="monthly">
+        <span class="badge badge-emerald">强烈建议起步方式</span>
+        <h2 style="font-size:1.3rem;margin:0.65rem 0 0.5rem;">月付机场选购策略</h2>
+        <p style="color:var(--ink-muted);">
+          无论某家机场口碑多高，首次在自己家宽（电信/联通/移动）与手机 5G 环境下使用时，**月付是最优的风控方式**。
+        </p>
+        <ul style="padding-left:1.2rem;color:var(--ink-body);font-size:0.92rem;display:grid;gap:0.4rem;">
+          <li>单次资金风险极低，晚高峰体验不满意下月立刻切换；</li>
+          <li>重点观察连续 5 个工作日 20:30–23:00 的丢包与 AI 工具可用性；</li>
+          <li>核对月付套餐是否限制速率上限或同时在线 IP 数。</li>
+        </ul>
+      </div>
+
+      <div class="card" id="annual">
+        <span class="badge badge-amber">谨慎风控原则</span>
+        <h2 style="font-size:1.3rem;margin:0.65rem 0 0.5rem;">年付机场与一次性不限时策略</h2>
+        <p style="color:var(--ink-muted);">
+          年付通常折扣较大，但跨境代理行业流动性较高，切忌因超低年付价格一次性投入过高预算。
+        </p>
+        <ul style="padding-left:1.2rem;color:var(--ink-body);font-size:0.92rem;display:grid;gap:0.4rem;">
+          <li>仅在你已连续月付稳定使用 3 个月以上时再考虑季付或年付；</li>
+          <li>轻度查资料或作为主力备用时，可重点关注边缘节点或极连云的一次性不限时流量包；</li>
+          <li>延伸阅读：<a href="/jichang-taocan/" style="color:var(--accent-orange);text-decoration:underline;">12 家机场 33 条套餐完整对比</a>。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

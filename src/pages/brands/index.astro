@@ -1,93 +1,57 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Breadcrumb from '../../components/Breadcrumb.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import BrandCard from '../../components/BrandCard.astro';
-import { AIRPORTS } from '../../data/airports';
-import { buildBreadcrumbSchema } from '../../utils/seo';
-
-const breadcrumbs = [
-  { label: '首页', href: '/' },
-  { label: '机场品牌库' },
-];
+import AirportRankingBoard from '../../components/AirportRankingBoard.astro';
+import { VPN_BRANDS } from '../../data/brands';
+import { AIRPORTS, TOTAL_AIRPORT_PLANS_COUNT } from '../../data/airports';
+import { SITE } from '../../config/site';
 ---
 
 <BaseLayout
-  title="机场品牌库（12 家机场品牌完整档案与深度评测）"
-  description="机场翻（jichangfan.blog）完整收录 12 家机场品牌档案、真实 Logo、套餐价格、线路协议与官方注册入口。"
-  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+  title="品牌数据库：12 家机场完整档案与商业 VPN 结构化目录"
+  description="爬梯子 PATIZI 品牌数据库：机场与商业 VPN 分开管理，收录 12 家机场真实 Logo、33 条套餐资料及 4 家开源透明商业 VPN 公开档案。"
+  canonicalPath="/brands/"
 >
-  <div class="w-[94%] max-w-[1500px] mx-auto py-6 sm:py-8 space-y-6">
-    <Breadcrumb items={breadcrumbs} />
+  <PageHeader
+    kicker="BRAND DATABASE"
+    title="品牌数据库：12 家机场与商业 VPN 档案"
+    description="数据与前端展示完全分离，修改统一数据源即可同步全站首页、排行榜、套餐对比与独立评测页。"
+    breadcrumbs={[{ label: '品牌数据库' }]}
+    badges={[`机场品牌：${AIRPORTS.length} 家`, `套餐记录：${TOTAL_AIRPORT_PLANS_COUNT} 条`, `VPN 档案：${VPN_BRANDS.length} 家`, `核对：${SITE.lastUpdated}`]}
+  />
 
-    <header class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-      <div>
-        <h1 class="text-2xl sm:text-4xl font-bold text-slate-900">机场品牌库与深度评测</h1>
-        <p class="text-[15.5px] text-slate-600 mt-2">
-          已收录 12 家机场品牌（3 家核心推荐 + 9 家品牌库收录），支持按梯队与线路筛选浏览。
-        </p>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="品牌梯队筛选">
-        <input
-          id="dir-search"
-          type="search"
-          placeholder="搜索品牌..."
-          class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-[13.5px] text-slate-800 w-40 focus:outline-none focus:border-blue-500"
-        />
-        <button type="button" data-brand-filter="all" class="px-3.5 py-2 rounded-lg text-[13.5px] font-semibold bg-blue-600 text-white border border-blue-600 cursor-pointer">
-          全部 12 家
-        </button>
-        <button type="button" data-brand-filter="core" class="px-3.5 py-2 rounded-lg text-[13.5px] font-semibold bg-white text-slate-700 border border-slate-300 hover:border-blue-300 cursor-pointer">
-          核心推荐 (3)
-        </button>
-        <button type="button" data-brand-filter="database" class="px-3.5 py-2 rounded-lg text-[13.5px] font-semibold bg-white text-slate-700 border border-slate-300 hover:border-blue-300 cursor-pointer">
-          品牌库收录 (9)
-        </button>
-      </div>
-    </header>
-
-    <div id="brand-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-      {AIRPORTS.map((brand) => (
-        <div data-brand-level={brand.recommendationLevel} data-brand-name={`${brand.name} ${brand.englishName}`.toLowerCase()}>
-          <BrandCard brand={brand} variant={brand.recommendationLevel === 'core' ? 'core' : 'database'} />
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">12 AIRPORTS DATABASE</div>
+          <h2 class="section-title">12 家机场品牌库（固定推荐顺序）</h2>
+          <p class="section-desc">点击任意品牌进入 18 模块独立详情与评测页，或直接前往官方注册入口。</p>
         </div>
-      ))}
+        <a href="/jichang-taocan/" class="btn btn-primary btn-sm">查看 33 条套餐对比</a>
+      </div>
+
+      <AirportRankingBoard boardId="brands-airport-board" />
     </div>
-  </div>
+  </section>
+
+  <section class="section section-surface">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">COMMERCIAL VPN DIRECTORY</div>
+          <h2 class="section-title">商业 VPN 品牌档案（公开技术资料核对）</h2>
+          <p class="section-desc">依据各品牌官网公开文档、开源客户端仓库与服务条款核对整理。</p>
+        </div>
+        <a href="/vpn-tuijian/" class="btn btn-outline btn-sm">进入 VPN 推荐专区</a>
+      </div>
+
+      <div class="grid-2">
+        {VPN_BRANDS.map((brand) => (
+          <BrandCard brand={brand} />
+        ))}
+      </div>
+    </div>
+  </section>
 </BaseLayout>
-
-<script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-brand-filter]');
-  const searchInput = document.getElementById('dir-search') as HTMLInputElement | null;
-  const cards = document.querySelectorAll<HTMLElement>('[data-brand-level]');
-  let currentLevel = 'all';
-
-  function updateGrid() {
-    const q = (searchInput?.value ?? '').trim().toLowerCase();
-    cards.forEach((card) => {
-      const level = card.dataset.brandLevel;
-      const name = card.dataset.brandName ?? '';
-      const matchLevel = currentLevel === 'all' || level === currentLevel;
-      const matchSearch = !q || name.includes(q);
-      card.classList.toggle('hidden', !(matchLevel && matchSearch));
-    });
-  }
-
-  buttons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      currentLevel = btn.dataset.brandFilter ?? 'all';
-      buttons.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('bg-blue-600', active);
-        b.classList.toggle('text-white', active);
-        b.classList.toggle('border-blue-600', active);
-        b.classList.toggle('bg-white', !active);
-        b.classList.toggle('text-slate-700', !active);
-        b.classList.toggle('border-slate-300', !active);
-      });
-      updateGrid();
-    });
-  });
-
-  searchInput?.addEventListener('input', updateGrid);
-</script>

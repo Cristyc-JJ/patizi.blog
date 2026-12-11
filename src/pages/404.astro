@@ -1,36 +1,25 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { ArrowLeft, Search } from '@lucide/astro';
+import PageHeader from '../components/PageHeader.astro';
 ---
 
 <BaseLayout
-  title="页面未找到 (404)"
-  description="抱歉，您访问的页面不存在或已迁移。可通过站内搜索或下方核心入口继续浏览机场翻。"
+  title="页面未找到 (404)｜爬梯子 PATIZI"
+  description="你访问的页面不存在或已移动，可从下方直接前往梯子排行榜、12 家机场品牌库或站内搜索。"
+  canonicalPath="/404/"
   noIndex={true}
 >
-  <div class="w-[94%] max-w-[900px] mx-auto py-16 text-center space-y-6">
-    <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-blue-50 border border-blue-200 text-blue-600 text-2xl font-extrabold">
-      404
+  <PageHeader
+    kicker="404 · ROUTE NOT FOUND"
+    title="这条路线暂未打通（404）"
+    description="你访问的链接可能已调整。可以从下方快捷入口返回首页、机场排行榜或使用全站搜索。"
+  />
+  <section class="section">
+    <div class="container" style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+      <a href="/" class="btn btn-primary">返回爬梯子首页</a>
+      <a href="/jichang-paihangbang/" class="btn btn-dark">查看 2026 机场排行榜</a>
+      <a href="/brands/" class="btn btn-outline">12 家机场品牌库</a>
+      <a href="/search/" class="btn btn-outline">站内搜索</a>
     </div>
-    <h1 class="text-2xl sm:text-4xl font-bold text-slate-900">抱歉，当前访问的页面不存在</h1>
-    <p class="text-[15px] text-slate-600 max-w-lg mx-auto leading-relaxed">
-      可能是链接拼写有误或页面结构已调整。您可以直接使用站内搜索查找目标品牌、客户端教程，或返回以下核心栏目。
-    </p>
-    <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-      <a href="/" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-[14px] font-semibold transition-colors">
-        <ArrowLeft class="w-4 h-4" />
-        <span>返回首页</span>
-      </a>
-      <button type="button" data-open-search class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 text-[14px] font-semibold cursor-pointer">
-        <Search class="w-4 h-4 text-blue-600" />
-        <span>站内搜索</span>
-      </button>
-      <a href="/brands/" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/70 text-slate-800 text-[14px] font-semibold">
-        12 家品牌库
-      </a>
-      <a href="/faq/" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/70 text-slate-800 text-[14px] font-semibold">
-        常见问题 FAQ
-      </a>
-    </div>
-  </div>
+  </section>
 </BaseLayout>

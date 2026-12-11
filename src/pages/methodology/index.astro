@@ -1,19 +1,56 @@
 ---
-import TrustPageLayout from '../../layouts/TrustPageLayout.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { EVALUATION_DIMENSIONS, EVIDENCE_TIERS } from '../../data/methodology';
 ---
 
-<TrustPageLayout
-  title="评测与数据方法论"
-  description="机场翻（jichangfan.blog）的品牌收录标准、数据核验状态与静态展示规范说明。"
-  breadcrumbs={[{ label: '首页', href: '/' }, { label: '评测与数据方法' }]}
+<BaseLayout
+  title="推荐方法、评测标准与数据来源说明"
+  description="公开爬梯子 PATIZI 的 8 项评估维度与权重、4 级证据透明标准、测试环境披露规范与零伪造承诺。"
+  canonicalPath="/methodology/"
 >
-  <p>为保障信息透明度与可信度，本站所有品牌资料与榜单展示均遵循统一的数据方法论：</p>
-  <h2>一、数据状态分级</h2>
-  <ul>
-    <li><strong>待核验资料（pending_data）</strong>：仅搭建结构模板，不展示未经核实的数据。</li>
-    <li><strong>官方资料已确认（vendor_confirmed）</strong>：品牌名称、官网链接、套餐价格与售后条款已核对官方事实来源。</li>
-    <li><strong>含已核验实测记录（measured）</strong>：包含明确记录时间与测试条件的核验结果。</li>
-  </ul>
-  <h2>二、套餐与榜单展示规则</h2>
-  <p>所有价格表均采用固定静态展示，不提供动态自动排序或个性化智能匹配；计费周期统一按「月付 → 年付 → 一次性」顺序呈现。</p>
-</TrustPageLayout>
+  <PageHeader
+    kicker="TRANSPARENCY & METHODOLOGY"
+    title="推荐方法、评测标准与数据来源说明"
+    description="公开透明是建立信任的唯一方式。以下完整列出爬梯子 PATIZI 的评价维度、权重规则与证据分级。"
+    breadcrumbs={[{ label: '推荐方法与评测标准' }]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title" style="font-size:1.45rem;margin-bottom:1.1rem;">一、四级证据透明标准</h2>
+      <div class="grid-4" style="margin-bottom:2.5rem;">
+        {EVIDENCE_TIERS.map((t) => (
+          <div class="card">
+            <span class:list={['badge', t.badge]}>{t.level}</span>
+            <p style="font-size:0.88rem;color:var(--ink-muted);margin:0.65rem 0 0;">{t.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <h2 class="section-title" style="font-size:1.45rem;margin-bottom:1.1rem;">二、8 项公开评测维度与权重</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>评估维度</th>
+              <th>权重</th>
+              <th>核心核查内容</th>
+              <th>证据与披露要求</th>
+            </tr>
+          </thead>
+          <tbody>
+            {EVALUATION_DIMENSIONS.map((d) => (
+              <tr>
+                <td><strong>{d.name}</strong></td>
+                <td><strong style="font-family:var(--font-mono);color:var(--accent-orange);">{d.weight}</strong></td>
+                <td>{d.whatWeCheck}</td>
+                <td>{d.evidenceRequired}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

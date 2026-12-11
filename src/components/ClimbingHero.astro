@@ -1,0 +1,484 @@
+---
+import { TOP_THREE_AIRPORTS, TOTAL_AIRPORT_PLANS_COUNT } from '../data/airports';
+
+const [first, second, third] = TOP_THREE_AIRPORTS;
+
+const hotKeywords = [
+  { label: '梯子推荐', href: '/tizi-tuijian/' },
+  { label: '机场排行榜', href: '/jichang-paihangbang/' },
+  { label: '边缘节点', href: '/airports/bianyuan-jiedian/' },
+  { label: '极连云', href: '/airports/jilianyun/' },
+  { label: '光年梯', href: '/airports/guangnianti/' },
+  { label: '33条套餐对比', href: '/jichang-taocan/' },
+  { label: 'VPN推荐', href: '/vpn-tuijian/' },
+];
+---
+
+<section class="ladder-hero">
+  <div class="hero-contour-bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 620" fill="none" preserveAspectRatio="xMidYMid slice" class="contour-svg">
+      <path d="M-80 540 C 260 470, 480 560, 820 410 C 1090 290, 1260 330, 1520 150" stroke="#456B52" stroke-opacity="0.14" stroke-width="1.5" />
+      <path d="M-80 440 C 280 370, 520 460, 860 310 C 1120 200, 1280 230, 1520 60" stroke="#B8D83D" stroke-opacity="0.3" stroke-width="2" />
+      <path d="M-80 340 C 300 270, 560 360, 900 210 C 1150 110, 1320 140, 1520 -20" stroke="#20352B" stroke-opacity="0.07" stroke-width="1.2" />
+    </svg>
+  </div>
+
+  <div class="container hero-grid">
+    <!-- Left Column: Commercial SEO H1 + Search + CTAs -->
+    <div class="hero-left">
+      <div class="brand-kicker-pill">
+        <span class="lime-dot"></span>
+        <span>PATIZI｜爬梯子 · 中文梯子推荐与机场品牌门户</span>
+      </div>
+
+      <h1 class="hero-h1">
+        2026梯子推荐与机场推荐：<br />
+        <span class="h1-accent">12家机场品牌</span>、套餐对比与选购指南
+      </h1>
+
+      <p class="hero-subtitle">
+        从<strong>梯子推荐</strong>与<strong>机场推荐</strong>出发，一站查阅<strong>机场排行榜</strong>、12家品牌真实档案、{TOTAL_AIRPORT_PLANS_COUNT}条<strong>机场套餐对比</strong>，同步提供<strong>VPN推荐</strong>与<strong>梯子软件推荐</strong>，帮你快速找到更稳、更省心的网络服务。
+      </p>
+
+      <form action="/search/" method="get" class="hero-search-form" role="search">
+        <label for="patizi-hero-search" class="sr-only">搜索机场品牌、套餐、VPN或梯子软件</label>
+        <span class="search-prefix" aria-hidden="true">PATIZI</span>
+        <input
+          id="patizi-hero-search"
+          name="q"
+          type="search"
+          placeholder="搜索：边缘节点、极连云、光年梯、IPLC专线、Clash Verge Rev..."
+          autocomplete="off"
+        />
+        <button type="submit" class="btn btn-primary">搜索品牌</button>
+      </form>
+
+      <div class="hero-hot-row">
+        <span class="hot-lbl">热门直达：</span>
+        {hotKeywords.map((kw) => (
+          <a href={kw.href} class="hot-pill">{kw.label}</a>
+        ))}
+      </div>
+
+      <div class="hero-btn-row">
+        <a href="/jichang-paihangbang/" class="btn btn-primary">查看 2026 机场排行榜 →</a>
+        <a href="/brands/" class="btn btn-dark">浏览 12 家机场品牌库</a>
+        <a href="/jichang-taocan/" class="btn btn-outline">33 条套餐价格对比</a>
+      </div>
+    </div>
+
+    <!-- Right Column: 3D-feel Ascending Climbing Ladder with Top 3 Airports -->
+    <div class="hero-right" aria-label="爬梯子三大主推机场攀爬阶梯">
+      <div class="ladder-canvas">
+        <!-- Forest Circle + Ascending 3D Perspective Ladder SVG -->
+        <svg class="climbing-ladder-svg" viewBox="0 0 520 450" fill="none" aria-hidden="true">
+          <!-- Deep Forest Circular Emblem Backdrop (Outdoor Editorial Vibe) -->
+          <circle cx="240" cy="232" r="168" fill="#20352B" opacity="0.95" />
+          <circle cx="240" cy="232" r="186" stroke="#456B52" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.45" />
+          <!-- Subtle diagonal route line -->
+          <path d="M58 418 L452 44" stroke="#B8D83D" stroke-width="2.5" class="animate-dash" opacity="0.85" />
+
+          <!-- 3D-Perspective Ladder Shadow Rails -->
+          <line x1="128" y1="432" x2="318" y2="30" stroke="#13221B" stroke-width="12" stroke-linecap="round" opacity="0.35" />
+          <line x1="216" y1="432" x2="406" y2="30" stroke="#13221B" stroke-width="12" stroke-linecap="round" opacity="0.35" />
+
+          <!-- Ladder Main Dual Rails (Bottom-left to Top-right Ascent) -->
+          <line x1="120" y1="428" x2="310" y2="26" stroke="#B8D83D" stroke-width="8" stroke-linecap="round" />
+          <line x1="208" y1="428" x2="398" y2="26" stroke="#B8D83D" stroke-width="8" stroke-linecap="round" />
+
+          <!-- Ladder Rungs -->
+          <line x1="142" y1="382" x2="230" y2="382" stroke="#F6F7F1" stroke-width="6" stroke-linecap="round" />
+          <line x1="170" y1="322" x2="258" y2="322" stroke="#F6F7F1" stroke-width="6" stroke-linecap="round" />
+          <line x1="198" y1="262" x2="286" y2="262" stroke="#F6F7F1" stroke-width="6" stroke-linecap="round" />
+          <line x1="226" y1="202" x2="314" y2="202" stroke="#F6F7F1" stroke-width="6" stroke-linecap="round" />
+          <line x1="254" y1="142" x2="342" y2="142" stroke="#F6F7F1" stroke-width="6" stroke-linecap="round" />
+          <line x1="282" y1="82" x2="370" y2="82" stroke="#F16A3A" stroke-width="6.5" stroke-linecap="round" />
+
+          <!-- Editorial Geometric Climber Silhouette on mid-rung -->
+          <g transform="translate(152, 165)">
+            <circle cx="48" cy="24" r="11" fill="#F16A3A" />
+            <path d="M46 36 L38 72 L56 106" stroke="#F16A3A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M44 44 L78 24" stroke="#F6F7F1" stroke-width="6.5" stroke-linecap="round" />
+            <path d="M41 54 L86 64" stroke="#F6F7F1" stroke-width="6.5" stroke-linecap="round" />
+            <path d="M38 72 L18 112 L42 142" stroke="#B8D83D" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M56 106 L74 138" stroke="#B8D83D" stroke-width="8.5" stroke-linecap="round" />
+          </g>
+
+          <!-- Summit Direction Arrow & Route Nodes -->
+          <circle cx="398" cy="26" r="8" fill="#F16A3A" class="animate-pulse-node" />
+          <circle cx="286" cy="262" r="5" fill="#B8D83D" />
+          <circle cx="142" cy="382" r="5" fill="#F6F7F1" />
+        </svg>
+
+        <!-- Tier 01 (Highest / Summit): 边缘节点 EdgeNova -->
+        <a href={`/airports/${first.slug}/`} class="rung-brand-card tier-1">
+          <div class="tier-rank tier-rank-1">NO.01 第一主推</div>
+          <div class="tier-row">
+            <div class="tier-logo">
+              <img src={first.logo} alt={`${first.name} (${first.englishName}) Logo`} width="40" height="40" />
+            </div>
+            <div class="tier-info">
+              <strong>{first.name}</strong>
+              <span>{first.englishName} · {first.lowestMonthlyPrice}</span>
+            </div>
+            <span class="tier-go">↗</span>
+          </div>
+        </a>
+
+        <!-- Tier 02 (Middle): 极连云 JiLianYun -->
+        <a href={`/airports/${second.slug}/`} class="rung-brand-card tier-2">
+          <div class="tier-rank tier-rank-2">NO.02 第二推荐</div>
+          <div class="tier-row">
+            <div class="tier-logo">
+              <img src={second.logo} alt={`${second.name} (${second.englishName}) Logo`} width="36" height="36" />
+            </div>
+            <div class="tier-info">
+              <strong>{second.name}</strong>
+              <span>{second.englishName} · {second.lowestMonthlyPrice}</span>
+            </div>
+            <span class="tier-go">↗</span>
+          </div>
+        </a>
+
+        <!-- Tier 03 (Lower): 光年梯 Lightyear -->
+        <a href={`/airports/${third.slug}/`} class="rung-brand-card tier-3">
+          <div class="tier-rank tier-rank-3">NO.03 第三推荐</div>
+          <div class="tier-row">
+            <div class="tier-logo">
+              <img src={third.logo} alt={`${third.name} (${third.englishName}) Logo`} width="36" height="36" />
+            </div>
+            <div class="tier-info">
+              <strong>{third.name}</strong>
+              <span>{third.englishName} · {third.lowestMonthlyPrice}</span>
+            </div>
+            <span class="tier-go">↗</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ladder-hero {
+    position: relative;
+    padding: 3rem 0 3.75rem;
+    background: linear-gradient(155deg, #F6F7F1 0%, #EEF1E7 55%, #E4E8DF 100%);
+    border-bottom: 1px solid var(--border-subtle);
+    overflow: hidden;
+  }
+
+  .hero-contour-bg {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(32, 53, 43, 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+    pointer-events: none;
+  }
+
+  .contour-svg {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.98fr);
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .brand-kicker-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--ink-strong);
+    background: #FFFFFF;
+    border: 1px solid var(--border-strong);
+    padding: 0.34rem 0.82rem;
+    border-radius: var(--radius-pill);
+    margin-bottom: 1.15rem;
+  }
+
+  .lime-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent-lime);
+    border: 1.5px solid var(--ink-strong);
+  }
+
+  .hero-h1 {
+    font-size: clamp(2rem, 3.6vw, 2.95rem);
+    font-weight: 900;
+    line-height: 1.18;
+    margin-bottom: 1.05rem;
+    color: var(--ink-strong);
+  }
+
+  .h1-accent {
+    color: var(--accent-ridge);
+    background: linear-gradient(180deg, transparent 62%, rgba(184, 216, 61, 0.55) 62%);
+    padding-inline: 0.08em;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    color: var(--ink-muted);
+    max-width: 590px;
+    margin-bottom: 1.45rem;
+  }
+
+  .hero-subtitle strong {
+    color: var(--ink-strong);
+  }
+
+  .hero-search-form {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: #FFFFFF;
+    border: 2px solid var(--ink-strong);
+    border-radius: var(--radius-md);
+    padding: 0.38rem 0.4rem 0.38rem 0.85rem;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 0.95rem;
+  }
+
+  .hero-search-form:focus-within {
+    border-color: var(--accent-orange);
+    box-shadow: 0 0 0 4px var(--accent-orange-ring);
+  }
+
+  .search-prefix {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 900;
+    color: var(--ink-strong);
+    background: var(--accent-lime);
+    padding: 0.2rem 0.48rem;
+    border-radius: 5px;
+    flex-shrink: 0;
+  }
+
+  .hero-search-form input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 0.93rem;
+    color: var(--ink-strong);
+    font-family: inherit;
+    padding: 0.42rem 0.2rem;
+  }
+
+  .hero-hot-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.42rem;
+    margin-bottom: 1.45rem;
+  }
+
+  .hot-lbl {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink-subtle);
+  }
+
+  .hot-pill {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.2rem 0.62rem;
+    border-radius: var(--radius-pill);
+    background: #FFFFFF;
+    border: 1px solid var(--border-strong);
+    color: var(--ink-body);
+    transition: all 0.15s ease;
+  }
+
+  .hot-pill:hover {
+    border-color: var(--accent-orange);
+    color: var(--accent-orange);
+    background: var(--accent-orange-soft);
+  }
+
+  .hero-btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  /* Right Climbing Ladder Canvas */
+  .ladder-canvas {
+    position: relative;
+    min-height: 450px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .climbing-ladder-svg {
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+  }
+
+  .rung-brand-card {
+    position: absolute;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 0.68rem 0.85rem;
+    box-shadow: var(--shadow-md);
+    min-width: 235px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    z-index: 5;
+  }
+
+  .rung-brand-card:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--accent-orange);
+  }
+
+  .tier-1 {
+    top: 22px;
+    right: 6px;
+    border: 2px solid var(--accent-orange);
+    background: linear-gradient(135deg, #FFFFFF 0%, #FFF7F4 100%);
+    min-width: 255px;
+  }
+
+  .tier-2 {
+    top: 175px;
+    right: 26px;
+    border-left: 4px solid var(--accent-lime);
+  }
+
+  .tier-3 {
+    bottom: 24px;
+    right: 62px;
+    border-left: 4px solid var(--accent-ridge);
+  }
+
+  .tier-rank {
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    font-weight: 800;
+    display: inline-block;
+    padding: 0.14rem 0.5rem;
+    border-radius: var(--radius-pill);
+    margin-bottom: 0.42rem;
+  }
+
+  .tier-rank-1 {
+    background: var(--accent-orange);
+    color: #FFFFFF;
+  }
+
+  .tier-rank-2 {
+    background: var(--accent-lime);
+    color: var(--ink-strong);
+  }
+
+  .tier-rank-3 {
+    background: var(--accent-ridge);
+    color: #FFFFFF;
+  }
+
+  .tier-row {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .tier-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 9px;
+    background: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .tier-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .tier-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .tier-info strong {
+    display: block;
+    font-size: 0.96rem;
+    font-weight: 900;
+    color: var(--ink-strong);
+    line-height: 1.2;
+  }
+
+  .tier-info span {
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+  }
+
+  .tier-go {
+    font-family: var(--font-mono);
+    font-weight: 900;
+    color: var(--accent-orange);
+  }
+
+  @media (max-width: 1060px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+    .ladder-canvas {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .ladder-hero {
+      padding: 2rem 0 2.5rem;
+    }
+    .hero-search-form {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 0.6rem;
+    }
+    .search-prefix {
+      display: none;
+    }
+    .ladder-canvas {
+      min-height: auto;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .climbing-ladder-svg {
+      max-height: 220px;
+    }
+    .rung-brand-card {
+      position: static;
+      width: 100%;
+      min-width: 0;
+    }
+  }
+</style>

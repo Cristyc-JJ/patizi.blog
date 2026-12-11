@@ -1,150 +1,547 @@
 ---
-import { ChevronDown, Menu, Search, X } from '@lucide/astro';
-import { NAV_ITEMS } from '../config/site';
 import BrandLogo from './BrandLogo.astro';
+import { MAIN_NAV } from '../data/navigation';
 
 const currentPath = Astro.url.pathname;
-
-function isActive(href: string): boolean {
-  if (href === '/') return currentPath === '/';
-  return currentPath.startsWith(href);
-}
 ---
 
-<header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-sm border-b border-slate-200">
-  <div class="w-[94%] max-w-[1500px] mx-auto h-16 flex items-center justify-between gap-4">
-    <BrandLogo />
+<header class="site-header" id="site-header">
+  <div class="header-route-bar" aria-hidden="true"></div>
+  <div class="container header-inner">
+    <a href="/" class="brand-link" aria-label="爬梯子 PATIZI 首页">
+      <BrandLogo />
+    </a>
 
-    <!-- 桌面端主导航（7 项一级入口，单行不换行） -->
-    <nav class="hidden lg:flex items-center gap-1" aria-label="主导航">
-      {NAV_ITEMS.map((item) => (
-        <div class="relative group">
-          <a
-            href={item.href}
-            class:list={[
-              'inline-flex items-center gap-1 px-3 py-2 rounded-lg text-[14px] font-medium whitespace-nowrap transition-colors duration-150',
-              isActive(item.href)
-                ? 'text-blue-600 bg-blue-50/80'
-                : 'text-slate-700 hover:text-blue-600 hover:bg-slate-50',
-            ]}
-          >
-            <span>{item.label}</span>
-            {item.children && <ChevronDown class="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-600 transition-colors" />}
-          </a>
-
-          {item.children && (
-            <div class="invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-150 absolute left-0 top-full pt-1.5 w-72 z-50">
-              <div class="bg-white border border-slate-200 rounded-xl shadow-[0_10px_30px_rgba(15,23,42,0.08)] p-2">
-                {item.children.map((child) => (
-                  <a
-                    href={child.href}
-                    class="block px-3 py-2 rounded-lg hover:bg-slate-50 transition-colors"
-                  >
-                    <div class="text-[13.5px] font-semibold text-slate-900">{child.label}</div>
-                    {child.desc && (
-                      <div class="text-[12px] text-slate-500 leading-snug mt-0.5">{child.desc}</div>
-                    )}
-                  </a>
-                ))}
+    <nav class="desktop-nav" aria-label="主导航">
+      <ul class="nav-list">
+        {MAIN_NAV.map((item, idx) => {
+          const isActive = currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href));
+          const panelId = `nav-panel-${idx}`;
+          return (
+            <li class="nav-item" data-nav-item>
+              <div class="nav-trigger-wrap">
+                <a href={item.href} class:list={['nav-trigger', { active: isActive }]}>
+                  <span class="nav-code">{item.code}</span>
+                  <span>{item.label}</span>
+                </a>
+                <button
+                  type="button"
+                  class="nav-caret-btn"
+                  aria-label={`展开 ${item.label} 子菜单`}
+                  aria-expanded="false"
+                  aria-controls={panelId}
+                  data-nav-toggle
+                >
+                  <svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
               </div>
-            </div>
-          )}
-        </div>
-      ))}
+
+              <!-- Invisible pointer bridge + dropdown panel inside the SAME .nav-item container -->
+              <div class="dropdown-bridge" id={panelId} role="menu" data-nav-panel>
+                <div class:list={['dropdown-panel', { 'panel-wide': item.columns === 3 }]}>
+                  <div class:list={['dropdown-grid', { 'grid-cols-3': item.columns === 3 }]}>
+                    {item.children.map((child) => (
+                      <a href={child.href} class="dropdown-link" role="menuitem">
+                        <span class="dropdown-title">
+                          {child.label}
+                          {child.badge && <span class="dd-badge">{child.badge}</span>}
+                        </span>
+                        {child.desc && <span class="dropdown-desc">{child.desc}</span>}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
     </nav>
 
-    <!-- 右侧独立搜索入口与移动端抽屉按钮 -->
-    <div class="flex items-center gap-2 shrink-0">
+    <div class="header-actions">
+      <a href="/search/" class="icon-btn" aria-label="站内搜索" title="站内搜索">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
+          <path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <span class="search-label">搜索</span>
+      </a>
+      <a href="/jichang-paihangbang/" class="btn btn-primary btn-sm header-cta">
+        机场排行榜
+      </a>
       <button
         type="button"
-        data-open-search
-        class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200/70 border border-slate-200 text-slate-600 text-[13px] transition-colors cursor-pointer"
-        aria-label="打开站内搜索"
-      >
-        <Search class="w-4 h-4 text-slate-500" />
-        <span class="hidden sm:inline">搜索</span>
-        <kbd class="hidden md:inline-block px-1.5 py-0.5 text-[11px] font-mono bg-white border border-slate-200 rounded text-slate-500">Ctrl K</kbd>
-      </button>
-
-      <button
-        type="button"
-        id="mobile-menu-open"
-        class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer"
+        class="mobile-toggle"
+        id="mobile-menu-toggle"
         aria-label="打开导航菜单"
         aria-expanded="false"
+        aria-controls="mobile-drawer"
       >
-        <Menu class="w-5 h-5" />
+        <span></span>
+        <span></span>
+        <span></span>
       </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <div class="container mobile-drawer-inner">
+      <div class="mobile-quick-actions">
+        <a href="/search/" class="btn btn-outline btn-sm">全站搜索</a>
+        <a href="/jichang-paihangbang/" class="btn btn-primary btn-sm">2026 机场排行榜</a>
+      </div>
+      <div class="mobile-nav-groups">
+        {MAIN_NAV.map((item) => (
+          <details class="mobile-group">
+            <summary class="mobile-group-summary">
+              <span>
+                <span class="nav-code">{item.code}</span> {item.label}
+              </span>
+            </summary>
+            <div class="mobile-group-links">
+              <a href={item.href} class="mobile-sublink mobile-hub-link">进入「{item.label}」频道 →</a>
+              {item.children.map((child) => (
+                <a href={child.href} class="mobile-sublink">{child.label}</a>
+              ))}
+            </div>
+          </details>
+        ))}
+      </div>
     </div>
   </div>
 </header>
 
-<!-- 移动端全屏抽屉导航 -->
-<div
-  id="mobile-drawer"
-  class="fixed inset-0 z-50 hidden lg:hidden bg-slate-900/25 backdrop-blur-[1px]"
-  role="dialog"
-  aria-modal="true"
-  aria-label="移动端导航"
->
-  <div class="ml-auto w-full max-w-xs h-full bg-white border-l border-slate-200 flex flex-col overflow-y-auto">
-    <div class="h-16 px-4 flex items-center justify-between border-b border-slate-200 shrink-0">
-      <BrandLogo compact />
-      <button
-        type="button"
-        id="mobile-menu-close"
-        class="inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-600 hover:bg-slate-100 cursor-pointer"
-        aria-label="关闭导航菜单"
-      >
-        <X class="w-5 h-5" />
-      </button>
-    </div>
-
-    <nav class="p-4 space-y-1.5 flex-1">
-      {NAV_ITEMS.map((item) => (
-        <div class="border-b border-slate-100 pb-1.5 last:border-b-0">
-          <a
-            href={item.href}
-            class:list={[
-              'flex items-center justify-between px-3 py-2.5 rounded-lg text-[15px] font-semibold',
-              isActive(item.href) ? 'text-blue-600 bg-blue-50' : 'text-slate-900 hover:bg-slate-50',
-            ]}
-          >
-            <span>{item.label}</span>
-          </a>
-          {item.children && (
-            <div class="pl-3 mt-1 space-y-0.5">
-              {item.children.map((child) => (
-                <a
-                  href={child.href}
-                  class="block px-3 py-2 rounded-lg text-[13.5px] text-slate-600 hover:text-blue-600 hover:bg-slate-50"
-                >
-                  {child.label}
-                </a>
-              ))}
-            </div>
-          )}
-        </div>
-      ))}
-    </nav>
-  </div>
-</div>
-
 <script>
-  const openBtn = document.getElementById('mobile-menu-open');
-  const closeBtn = document.getElementById('mobile-menu-close');
-  const drawer = document.getElementById('mobile-drawer');
+  // Bulletproof dropdown controller: pointerenter/pointerleave with 200ms grace delay, click toggle, keyboard Tab/Enter/Escape
+  const navItems = Array.from(document.querySelectorAll<HTMLElement>('[data-nav-item]'));
+  const closeTimers = new WeakMap<HTMLElement, number>();
 
-  function toggleDrawer(show: boolean) {
-    if (!drawer || !openBtn) return;
-    drawer.classList.toggle('hidden', !show);
-    openBtn.setAttribute('aria-expanded', String(show));
-    document.body.style.overflow = show ? 'hidden' : '';
+  function setItemOpen(item: HTMLElement, open: boolean) {
+    const btn = item.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+    item.classList.toggle('is-open', open);
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
 
-  openBtn?.addEventListener('click', () => toggleDrawer(true));
-  closeBtn?.addEventListener('click', () => toggleDrawer(false));
-  drawer?.addEventListener('click', (e) => {
-    if (e.target === drawer) toggleDrawer(false);
+  function closeAllExcept(target?: HTMLElement) {
+    navItems.forEach((it) => {
+      if (it !== target) {
+        const t = closeTimers.get(it);
+        if (t) window.clearTimeout(t);
+        setItemOpen(it, false);
+      }
+    });
+  }
+
+  navItems.forEach((item) => {
+    const cancelClose = () => {
+      const t = closeTimers.get(item);
+      if (t) {
+        window.clearTimeout(t);
+        closeTimers.delete(item);
+      }
+    };
+
+    const scheduleClose = () => {
+      cancelClose();
+      const t = window.setTimeout(() => setItemOpen(item, false), 200);
+      closeTimers.set(item, t);
+    };
+
+    item.addEventListener('pointerenter', () => {
+      cancelClose();
+      closeAllExcept(item);
+      setItemOpen(item, true);
+    });
+
+    item.addEventListener('pointerleave', () => {
+      scheduleClose();
+    });
+
+    const toggleBtn = item.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        cancelClose();
+        const willOpen = !item.classList.contains('is-open');
+        closeAllExcept(item);
+        setItemOpen(item, willOpen);
+      });
+    }
+
+    item.addEventListener('focusin', () => {
+      cancelClose();
+      closeAllExcept(item);
+      setItemOpen(item, true);
+    });
+
+    item.addEventListener('focusout', (e) => {
+      const next = e.relatedTarget as Node | null;
+      if (!next || !item.contains(next)) {
+        setItemOpen(item, false);
+      }
+    });
   });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeAllExcept();
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    const target = e.target as Node | null;
+    if (target && !navItems.some((it) => it.contains(target))) {
+      closeAllExcept();
+    }
+  });
+
+  // Mobile drawer toggle
+  const toggle = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-drawer');
+  if (toggle && drawer) {
+    toggle.addEventListener('click', () => {
+      const isOpen = !drawer.hasAttribute('hidden');
+      if (isOpen) {
+        drawer.setAttribute('hidden', '');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.classList.remove('open');
+      } else {
+        drawer.removeAttribute('hidden');
+        toggle.setAttribute('aria-expanded', 'true');
+        toggle.classList.add('open');
+      }
+    });
+  }
 </script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    background: rgba(246, 247, 241, 0.95);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border-subtle);
+    overflow: visible;
+  }
+
+  .header-route-bar {
+    height: 4px;
+    background: linear-gradient(90deg, #20352B 0%, #456B52 40%, #B8D83D 75%, #F16A3A 100%);
+  }
+
+  .header-inner {
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+    overflow: visible;
+  }
+
+  .brand-link {
+    flex-shrink: 0;
+  }
+
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    overflow: visible;
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 0.12rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-item {
+    position: relative;
+  }
+
+  .nav-trigger-wrap {
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--radius-xs);
+    transition: background 0.16s ease;
+  }
+
+  .nav-item.is-open .nav-trigger-wrap,
+  .nav-trigger-wrap:hover {
+    background: var(--bg-surface);
+  }
+
+  .nav-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    padding: 0.5rem 0.35rem 0.5rem 0.62rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--ink-strong);
+    white-space: nowrap;
+  }
+
+  .nav-caret-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 0.45rem 0.5rem 0.15rem;
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    cursor: pointer;
+  }
+
+  .nav-code {
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    font-weight: 800;
+    color: var(--accent-ridge);
+  }
+
+  .chevron {
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+
+  .nav-item.is-open .chevron {
+    transform: rotate(180deg);
+    color: var(--accent-orange);
+  }
+
+  /* Zero-gap pointer bridge directly flush with trigger bottom */
+  .dropdown-bridge {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding-top: 8px;
+    z-index: 250;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.16s ease, visibility 0.16s ease;
+  }
+
+  .nav-item:last-child .dropdown-bridge,
+  .nav-item:nth-last-child(2) .dropdown-bridge {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+
+  .nav-item.is-open .dropdown-bridge {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .dropdown-panel {
+    min-width: 390px;
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-strong);
+    border-top: 3px solid var(--accent-lime);
+    border-radius: var(--radius-md);
+    padding: 0.85rem;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .dropdown-panel.panel-wide {
+    min-width: 540px;
+  }
+
+  .dropdown-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+
+  .dropdown-grid.grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .dropdown-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.58rem 0.7rem;
+    border-radius: var(--radius-xs);
+    transition: background 0.14s ease;
+  }
+
+  .dropdown-link:hover {
+    background: var(--bg-surface-soft);
+  }
+
+  .dropdown-title {
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--ink-strong);
+    display: flex;
+    align-items: center;
+    gap: 0.38rem;
+  }
+
+  .dropdown-link:hover .dropdown-title {
+    color: var(--accent-orange);
+  }
+
+  .dd-badge {
+    font-size: 0.66rem;
+    font-weight: 800;
+    padding: 0.1rem 0.38rem;
+    border-radius: 999px;
+    background: var(--accent-orange-soft);
+    color: var(--accent-orange);
+  }
+
+  .dropdown-desc {
+    font-size: 0.73rem;
+    color: var(--ink-muted);
+    line-height: 1.35;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.36rem;
+    padding: 0.48rem 0.72rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-card);
+    color: var(--ink-strong);
+    font-size: 0.83rem;
+    font-weight: 700;
+    transition: border-color 0.16s ease, color 0.16s ease;
+  }
+
+  .icon-btn:hover {
+    border-color: var(--accent-ridge);
+    color: var(--accent-orange);
+  }
+
+  .mobile-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-card);
+    cursor: pointer;
+  }
+
+  .mobile-toggle span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    background: var(--ink-strong);
+    border-radius: 2px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .mobile-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .mobile-toggle.open span:nth-child(2) { opacity: 0; }
+  .mobile-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-drawer {
+    border-top: 1px solid var(--border-subtle);
+    background: var(--bg-base);
+    max-height: calc(100vh - var(--header-h));
+    overflow-y: auto;
+  }
+
+  .mobile-drawer-inner {
+    padding-block: 1rem 1.75rem;
+  }
+
+  .mobile-quick-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+    margin-bottom: 1rem;
+  }
+
+  .mobile-nav-groups {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .mobile-group {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+  }
+
+  .mobile-group-summary {
+    padding: 0.85rem 1rem;
+    font-weight: 800;
+    color: var(--ink-strong);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .mobile-group-summary::after {
+    content: '+';
+    color: var(--accent-orange);
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+  }
+
+  .mobile-group[open] .mobile-group-summary::after {
+    content: '−';
+  }
+
+  .mobile-group-links {
+    display: grid;
+    border-top: 1px solid var(--border-subtle);
+    padding: 0.4rem 0.6rem 0.7rem;
+  }
+
+  .mobile-sublink {
+    padding: 0.52rem 0.5rem;
+    font-size: 0.89rem;
+    color: var(--ink-body);
+    border-radius: var(--radius-xs);
+  }
+
+  .mobile-sublink:hover {
+    background: var(--bg-surface);
+    color: var(--accent-orange);
+  }
+
+  .mobile-hub-link {
+    font-weight: 800;
+    color: var(--accent-ridge);
+  }
+
+  @media (max-width: 1140px) {
+    .desktop-nav { display: none; }
+    .mobile-toggle { display: inline-flex; }
+  }
+
+  @media (max-width: 560px) {
+    .header-cta,
+    .search-label { display: none; }
+  }
+</style>

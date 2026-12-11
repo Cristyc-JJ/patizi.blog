@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { CLIENT_SOFTWARES } from '../../data/clients';
+
+const client = CLIENT_SOFTWARES.find((c) => c.slug === 'sing-box')!;
+---
+
+<BaseLayout
+  title="sing-box 专题：新一代全平台开源代理核心与 SFA / SFI / SFM 客户端"
+  description="sing-box 中文专题页：介绍官方全平台客户端家族、JSON 与二进制 Rule-Set 架构，以及与 Mihomo 生态的对比。"
+  canonicalPath="/sing-box/"
+>
+  <PageHeader
+    kicker="CLIENT HUB · SING-BOX"
+    title="sing-box 全平台代理平台专题"
+    description={client.tagline}
+    breadcrumbs={[{ label: '软件客户端', href: '/tizi-ruanjian/' }, { label: 'sing-box' }]}
+    badges={[client.license, client.difficulty, '全平台统一内核']}
+  />
+
+  <section class="section">
+    <div class="container grid-2">
+      <div class="card">
+        <h2 style="font-size:1.2rem;margin-bottom:0.75rem;">sing-box 核心特性</h2>
+        <ul style="padding-left:1.2rem;display:grid;gap:0.45rem;margin-bottom:1.1rem;">
+          {client.highlights.map((h) => <li>{h}</li>)}
+        </ul>
+        <a href={client.officialUrl} target="_blank" rel="noopener noreferrer nofollow" class="btn btn-outline btn-sm">访问官方文档 ↗</a>
+      </div>
+      <div class="card">
+        <h2 style="font-size:1.2rem;margin-bottom:0.75rem;">入门与进阶教程</h2>
+        <div style="display:grid;gap:0.65rem;">
+          <a href="/guides/sing-box-rumen/" class="btn btn-primary btn-sm">sing-box 入门指南 →</a>
+          <a href="/knowledge/daili-xieyi-jichu/" class="btn btn-dark btn-sm">VLESS / Hysteria2 协议原理</a>
+          <a href="/tizi-ruanjian/" class="btn btn-outline btn-sm">对比其他主流客户端</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

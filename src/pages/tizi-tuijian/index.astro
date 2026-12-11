@@ -1,0 +1,127 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import AirportRankingBoard from '../../components/AirportRankingBoard.astro';
+import { TOP_THREE_AIRPORTS } from '../../data/airports';
+
+const guides = await getCollection('guides');
+const featured = guides.filter((g) =>
+  ['2026-tizi-tuijian-wanzheng-zhinan', 'haoyong-de-tizi', 'wending-tizi-tuijian', 'pianyi-tizi-tuijian', 'shouji-tizi-tuijian', 'diannao-tizi-tuijian'].includes(g.id)
+);
+---
+
+<BaseLayout
+  title="2026梯子推荐排行榜：梯子选择、机场对比与使用指南 - 爬梯子"
+  description="2026梯子推荐专题：从梯子怎么选、好用的梯子标准到边缘节点/极连云/光年梯三大机场对比与全平台客户端配置指南。"
+  canonicalPath="/tizi-tuijian/"
+>
+  <PageHeader
+    kicker="01 · TIZI SELECTION HUB"
+    title="2026梯子推荐排行榜：从机场品牌选择到客户端配置"
+    description="不同于首页的全景门户，本页专为解决「梯子哪个好」「好用的梯子怎么选」提供结构化选型路径与决策对照。"
+    breadcrumbs={[{ label: '梯子推荐' }]}
+    badges={['梯子推荐', '决策路线图', '避坑指南']}
+  />
+
+  <section class="section section-white">
+    <div class="container">
+      <!-- 独立于首页的决策对比表 -->
+      <div class="section-header" style="margin-bottom:1.35rem;">
+        <div>
+          <div class="section-kicker">DECISION MATRIX</div>
+          <h2 class="section-title" style="font-size:1.6rem;">先选对类型：三类常见梯子决策表</h2>
+        </div>
+        <a href="/tizi-paihangbang/" class="btn btn-primary btn-sm">查看完整梯子排行榜 →</a>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:2.5rem;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>你的核心需求</th>
+              <th>优先推荐方案</th>
+              <th>代表品牌 / 工具</th>
+              <th>直达入口</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>日常主力 + 国内外自动分流</strong></td>
+              <td>IPLC / IEPL 专线机场 + 开源客户端</td>
+              <td>边缘节点 / 极连云 / 光年梯 + Clash Verge Rev</td>
+              <td><a href="/jichang-tuijian/" style="color:var(--accent-orange);font-weight:800;">进入机场推荐 →</a></td>
+            </tr>
+            <tr>
+              <td><strong>低预算入门 / 月付轻量试用</strong></td>
+              <td>¥15 起低门槛月付或按量不限时包</td>
+              <td>快狸 / 可信云 / 边缘节点不限时包</td>
+              <td><a href="/jichang-taocan/" style="color:var(--accent-orange);font-weight:800;">对比 33 档套餐 →</a></td>
+            </tr>
+            <tr>
+              <td><strong>海外办公加密 / 一键官方 App</strong></td>
+              <td>开源透明商业 VPN</td>
+              <td>Mullvad VPN / Proton VPN / IVPN</td>
+              <td><a href="/vpn-tuijian/" style="color:var(--accent-orange);font-weight:800;">进入 VPN 推荐 →</a></td>
+            </tr>
+            <tr>
+              <td><strong>已有订阅，只需安全客户端</strong></td>
+              <td>全平台开源代理客户端</td>
+              <td>Clash Verge Rev / Shadowrocket / sing-box</td>
+              <td><a href="/tizi-ruanjian/" style="color:var(--accent-orange);font-weight:800;">下载客户端教程 →</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 主推速览条 -->
+      <div class="card" style="background:var(--bg-surface-soft);margin-bottom:2.5rem;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1rem;">
+          <h2 style="font-size:1.22rem;">当前三大主推机场速览</h2>
+          <a href="/brands/" style="font-size:0.84rem;font-weight:800;color:var(--accent-ridge);">查看全部 12 家机场 →</a>
+        </div>
+        <div class="grid-3">
+          {TOP_THREE_AIRPORTS.map((b) => (
+            <a href={`/airports/${b.slug}/`} class="card card-interactive" style="display:flex;align-items:center;gap:0.8rem;padding:1rem;">
+              <img src={b.logo} alt={`${b.name} Logo`} width="40" height="40" style="object-fit:contain;border-radius:8px;border:1px solid var(--border-subtle);padding:4px;background:#fff;" />
+              <div>
+                <span class="badge badge-lime" style="font-size:0.68rem;">NO.0{b.ranking}</span>
+                <strong style="display:block;font-size:0.98rem;margin-top:0.2rem;">{b.name} · {b.lowestMonthlyPrice}</strong>
+                <span style="font-size:0.76rem;color:var(--ink-muted);">{b.routeType}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div style="margin-bottom:2.75rem;">
+        <div class="section-header" style="margin-bottom:1.25rem;">
+          <div>
+            <div class="section-kicker">12 AIRPORTS RANKING</div>
+            <h2 class="section-title" style="font-size:1.55rem;">2026 12 家机场推荐排行榜（前三家主推）</h2>
+          </div>
+          <a href="/jichang-taocan/" class="btn btn-outline btn-sm">33 条套餐对比 →</a>
+        </div>
+        <AirportRankingBoard boardId="tizi-hub-airport-board" />
+      </div>
+
+      <div class="section-header" style="margin-bottom:1.25rem;">
+        <div>
+          <div class="section-kicker">BUYING GUIDES</div>
+          <h2 class="section-title" style="font-size:1.55rem;">梯子选购核心专题文章</h2>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        {featured.map((post) => (
+          <a href={`/guides/${post.id}/`} class="card card-interactive" style="display:flex;flex-direction:column;gap:0.55rem;">
+            <span class="badge badge-ridge" style="align-self:flex-start;">{post.data.category}</span>
+            <h3 style="font-size:1.04rem;font-weight:800;">{post.data.title}</h3>
+            <p style="font-size:0.86rem;color:var(--ink-muted);margin:0;flex:1;">{post.data.description}</p>
+            <span style="font-size:0.82rem;font-weight:800;color:var(--accent-orange);">阅读指南 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

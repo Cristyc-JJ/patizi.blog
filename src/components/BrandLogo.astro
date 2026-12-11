@@ -1,28 +1,97 @@
 ---
 interface Props {
   compact?: boolean;
+  dark?: boolean;
 }
-
-const { compact = false } = Astro.props;
+const { compact = false, dark = false } = Astro.props;
 ---
 
-<a href="/" class="inline-flex items-center gap-2.5 group no-underline shrink-0" aria-label="机场翻首页">
+<span class:list={['patizi-logo', { compact, dark }]}>
   <svg
-    class="w-8 h-8 shrink-0 transition-transform duration-150 group-hover:-translate-y-0.5"
-    viewBox="0 0 36 36"
+    class="logo-mark"
+    width={compact ? 34 : 40}
+    height={compact ? 34 : 40}
+    viewBox="0 0 64 64"
     fill="none"
     aria-hidden="true"
   >
-    <rect width="36" height="36" rx="9" fill="#EFF5FF" />
-    <rect x="0.75" y="0.75" width="34.5" height="34.5" rx="8.25" stroke="#BFDBFE" stroke-width="1.5" />
-    <path d="M9 18.5L26.5 10L21.5 26.5L16.8 20.8L9 18.5Z" stroke="#2563EB" stroke-width="1.8" stroke-linejoin="round" />
-    <path d="M26.5 10L16.8 20.8" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" />
-    <circle cx="26.5" cy="10" r="2.2" fill="#0891B2" />
+    <rect width="64" height="64" rx="16" fill={dark ? '#F6F7F1' : '#20352B'} />
+    <path d="M18 48V18M44 48V18" stroke={dark ? '#456B52' : '#B8D83D'} stroke-width="4.2" stroke-linecap="round" />
+    <path d="M18 42H44M18 32H44M18 22H44" stroke={dark ? '#20352B' : '#F6F7F1'} stroke-width="3.5" stroke-linecap="round" />
+    <circle cx="44" cy="18" r="5.5" fill="#F16A3A" />
   </svg>
-  <span class="flex flex-col leading-none">
-    <span class="text-[17px] font-bold tracking-tight text-slate-900">机场翻</span>
-    {!compact && (
-      <span class="text-[10px] font-semibold tracking-[0.12em] text-slate-500 mt-0.5">JICHANGFAN</span>
-    )}
+  <span class="logo-text">
+    <span class="logo-main">
+      <strong class="logo-zh">爬梯子</strong>
+      <span class="logo-en">PATIZI</span>
+    </span>
+    {!compact && <span class="logo-sub">CLIMBING ROUTE PORTAL</span>}
   </span>
-</a>
+</span>
+
+<style>
+  .patizi-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .logo-mark {
+    flex-shrink: 0;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(32, 53, 43, 0.16);
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+  }
+
+  .logo-main {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.42rem;
+  }
+
+  .logo-zh {
+    font-size: 1.18rem;
+    font-weight: 900;
+    color: var(--ink-strong);
+    letter-spacing: -0.02em;
+  }
+
+  .logo-en {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--ink-strong);
+    background: var(--accent-lime);
+    padding: 0.14rem 0.42rem;
+    border-radius: 5px;
+  }
+
+  .logo-sub {
+    font-family: var(--font-mono);
+    font-size: 0.61rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    color: var(--ink-subtle);
+  }
+
+  .patizi-logo.dark .logo-zh {
+    color: var(--ink-inverse);
+  }
+
+  .patizi-logo.dark .logo-en {
+    background: var(--accent-lime);
+    color: #20352B;
+  }
+
+  .patizi-logo.dark .logo-sub {
+    color: #A7B9AE;
+  }
+</style>

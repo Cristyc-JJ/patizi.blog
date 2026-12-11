@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import AirportRankingBoard from '../../components/AirportRankingBoard.astro';
+import { EVALUATION_DIMENSIONS } from '../../data/methodology';
+---
+
+<BaseLayout
+  title="2026 机场排行榜：12 家机场分类对比与 8 维公开核验体系"
+  description="按综合推荐、IPLC、IEPL、BGP、低价、大流量、月付与高性价比 8 大分类查看 12 家机场真实资料对比，严守固定主推顺序，不伪造测试成绩。"
+  canonicalPath="/jichang-paihangbang/"
+>
+  <PageHeader
+    variant="airport"
+    kicker="02 · AIRPORT RANKINGS"
+    title="2026机场排行榜：机场品牌推荐顺序与套餐比较"
+    description="固定主推顺序：01 边缘节点 → 02 极连云 → 03 光年梯 → 04–12。支持按线路与计费场景快速筛选，不虚构任何测速分数。"
+    breadcrumbs={[{ label: '机场推荐', href: '/jichang-tuijian/' }, { label: '机场排行榜' }]}
+    badges={['固定主推顺序', '8 大分类筛选', '零虚构测速']}
+  />
+
+  <section class="section">
+    <div class="container">
+      <AirportRankingBoard boardId="jichang-rank-board" />
+    </div>
+  </section>
+
+  <section class="section section-surface">
+    <div class="container">
+      <h2 class="section-title" style="font-size:1.45rem;margin-bottom:1.1rem;">机场入榜核验的 8 项公开维度</h2>
+      <div class="grid-4">
+        {EVALUATION_DIMENSIONS.map((d) => (
+          <div class="card">
+            <div style="font-family:var(--font-mono);color:var(--accent-orange);font-weight:800;">{d.weight}</div>
+            <h3 style="font-size:1rem;margin:0.35rem 0;">{d.name}</h3>
+            <p style="font-size:0.84rem;color:var(--ink-muted);margin:0;">{d.whatWeCheck}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

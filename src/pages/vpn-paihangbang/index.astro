@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { VPN_BRANDS } from '../../data/brands';
+---
+
+<BaseLayout
+  title="2026 VPN 排行榜：开源透明度、协议与退款保障横向对比"
+  description="基于开源代码透明度、第三方安全审计、协议支持、设备数与退款政策整理的 2026 VPN 客观核验榜，不编造未实测的跨境网速成绩。"
+  canonicalPath="/vpn-paihangbang/"
+>
+  <PageHeader
+    kicker="03 · VPN RANKINGS"
+    title="2026 VPN 排行榜（公开透明度核验）"
+    description="不按推广返佣高低排序，优先展示客户端开源、隐私架构清晰、定价机制透明的主流商业 VPN 公开档案。"
+    breadcrumbs={[{ label: 'VPN 推荐', href: '/vpn-tuijian/' }, { label: 'VPN 排行榜' }]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="table-wrap" style="margin-bottom:2rem;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>序号</th>
+              <th>VPN 品牌</th>
+              <th>核心定位</th>
+              <th>协议支持</th>
+              <th>计费特点</th>
+              <th>详细评测 / 档案</th>
+            </tr>
+          </thead>
+          <tbody>
+            {VPN_BRANDS.map((b, i) => (
+              <tr>
+                <td><strong style="font-family:var(--font-mono);color:var(--accent-sky);">#{i + 1}</strong></td>
+                <td><strong>{b.name}</strong></td>
+                <td>{b.suitableFor[0]}</td>
+                <td>{b.protocols.join(' / ')}</td>
+                <td>{b.plans[0]?.price}</td>
+                <td>
+                  <a href={`/brands/${b.slug}/`} style="color:var(--accent-orange);font-weight:700;margin-right:0.75rem;">档案</a>
+                  {b.reviewSlug && <a href={b.reviewSlug} style="color:var(--ink-strong);font-weight:700;">评测 →</a>}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="notice-box">
+        <strong>延伸对比：</strong>还在犹豫应该买商业 VPN 还是代理机场？推荐阅读 <a href="/knowledge/vpn-he-jichang-qubie/" style="color:var(--accent-orange);text-decoration:underline;">VPN 和机场有什么区别</a> 与 <a href="/guides/mianfei-vpn-zhinan/" style="color:var(--accent-orange);text-decoration:underline;">免费 VPN 指南</a>。
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,34 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('reviews');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+
+<ArticleLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  category={entry.data.category}
+  sectionLabel="品牌深度评测"
+  sectionHref="/brands/"
+  publishedAt={entry.data.publishedAt}
+  updatedAt={entry.data.updatedAt}
+  evidenceTier={entry.data.evidenceTier}
+  readingTime={entry.data.readingTime}
+  tags={entry.data.tags}
+  headings={headings}
+  faqs={entry.data.faqs}
+  relatedLinks={entry.data.relatedLinks}
+  canonicalPath={`/reviews/${entry.id}/`}
+>
+  <Content />
+</ArticleLayout>

@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+---
+
+<BaseLayout
+  title="流媒体使用指南：YouTube 4K、Netflix 与多设备影音网络优化"
+  description="系统介绍观看 YouTube、Netflix 与 Disney+ 时的线路吞吐要求、流量倍率省流策略、地区片库差异与晚高峰防卡顿优化。"
+  canonicalPath="/liumeiti/"
+>
+  <PageHeader
+    kicker="SCENARIO · STREAMING"
+    title="流媒体网络使用指南（YouTube / Netflix）"
+    description="兼顾高清流畅与套餐流量控制：看懂 4K 带宽需求、1x 低倍率选节点方法与晚高峰缓冲排查。"
+    breadcrumbs={[{ label: '教程与知识', href: '/jiaocheng/' }, { label: '流媒体指南' }]}
+  />
+
+  <section class="section">
+    <div class="container grid-2">
+      <a href="/guides/liumeiti-wangluo-shiyong-zhinan/" class="card card-interactive">
+        <span class="badge badge-orange">核心指南</span>
+        <h2 style="font-size:1.22rem;margin:0.65rem 0 0.45rem;">YouTube 与 Netflix 流媒体网络使用指南</h2>
+        <p style="color:var(--ink-muted);margin:0;">清晰度流量估算、地区片库差异与策略组配置建议。</p>
+      </a>
+      <a href="/knowledge/jichang-liuliang-beilv/" class="card card-interactive">
+        <span class="badge badge-sky">省流必看</span>
+        <h2 style="font-size:1.22rem;margin:0.65rem 0 0.45rem;">机场流量倍率详解：避免 4K 烧光套餐</h2>
+        <p style="color:var(--ink-muted);margin:0;">看懂 0.5x / 1x / 2x 扣费差异，大流量视频优先选低倍率高速节点。</p>
+      </a>
+      <a href="/troubleshooting/wangaofeng-kadun-paicha/" class="card card-interactive">
+        <span class="badge badge-cyan">排错优化</span>
+        <h2 style="font-size:1.22rem;margin:0.65rem 0 0.45rem;">晚高峰看视频一直转圈怎么排查？</h2>
+        <p style="color:var(--ink-muted);margin:0;">定位晚高峰拥堵、UDP 限速与低负载地区切换技巧。</p>
+      </a>
+      <a href="/guides/duoshebei-wangluo-peizhi/" class="card card-interactive">
+        <span class="badge badge-neutral">客厅大屏</span>
+        <h2 style="font-size:1.22rem;margin:0.65rem 0 0.45rem;">手机、平板与大屏多设备网络配置</h2>
+        <p style="color:var(--ink-muted);margin:0;">统一客户端订阅与局域网代理共享实战步骤。</p>
+      </a>
+    </div>
+  </section>
+</BaseLayout>

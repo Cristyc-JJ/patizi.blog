@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+---
+
+<BaseLayout
+  title="梯子选购指南：从概念入门到线路、协议与客户端五步法"
+  description="面向零基础用户的梯子选购指南：用五个步骤帮你理清梯子是什么、选机场还是 VPN、怎么挑客户端以及如何规避常见踩坑。"
+  canonicalPath="/tizi-zhinan/"
+>
+  <PageHeader
+    kicker="BUYING ROADMAP"
+    title="梯子选购指南（新手五步路线图）"
+    description="不需要懂复杂网络术语，沿着下面五个清晰步骤，就能挑出稳定顺手且风险可控的方案。"
+    breadcrumbs={[{ label: '梯子推荐', href: '/tizi-tuijian/' }, { label: '梯子选购指南' }]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2">
+        <a href="/knowledge/tizi-he-jichang-qubie/" class="card card-interactive">
+          <span class="badge badge-orange">STEP 01</span>
+          <h2 style="font-size:1.2rem;margin:0.65rem 0 0.45rem;">先分清概念：梯子、机场、VPN 与软件</h2>
+          <p style="color:var(--ink-muted);margin:0;">避免把客户端当成自带节点的工具，理解各层组件如何协同工作。</p>
+        </a>
+        <a href="/knowledge/vpn-he-jichang-qubie/" class="card card-interactive">
+          <span class="badge badge-sky">STEP 02</span>
+          <h2 style="font-size:1.2rem;margin:0.65rem 0 0.45rem;">二选一决策：机场订阅 vs 商业 VPN</h2>
+          <p style="color:var(--ink-muted);margin:0;">对比国内外规则分流、隐私透明度、学习门槛与计费逻辑。</p>
+        </a>
+        <a href="/knowledge/iplc-yu-iepl-qubie/" class="card card-interactive">
+          <span class="badge badge-cyan">STEP 03</span>
+          <h2 style="font-size:1.2rem;margin:0.65rem 0 0.45rem;">看懂线路与成本：直连、中转、专线与倍率</h2>
+          <p style="color:var(--ink-muted);margin:0;">识破虚假专线话术，用真实每 GB 成本公式衡量性价比。</p>
+        </a>
+        <a href="/tizi-ruanjian/" class="card card-interactive">
+          <span class="badge badge-emerald">STEP 04</span>
+          <h2 style="font-size:1.2rem;margin:0.65rem 0 0.45rem;">从官方渠道安装正规代理客户端</h2>
+          <p style="color:var(--ink-muted);margin:0;">匹配 Windows、macOS、iPhone 与 Android 对应主流开源软件。</p>
+        </a>
+      </div>
+
+      <div class="card" style="margin-top:1.5rem;">
+        <span class="badge badge-amber">STEP 05 · 风险控制</span>
+        <h2 style="font-size:1.25rem;margin:0.65rem 0 0.5rem;">先月付实测晚高峰，再配一条低成本备用线路</h2>
+        <p style="color:var(--ink-muted);margin-bottom:1rem;">
+          任何网络服务都不建议首次直接购买多年套餐。先月付验证自己家宽与 5G 网络的晚高峰表现，稳定后再搭配一个按量不限时备用包，彻底告别断连焦虑。
+        </p>
+        <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
+          <a href="/guides/2026-tizi-tuijian-wanzheng-zhinan/" class="btn btn-primary btn-sm">阅读完整支柱指南</a>
+          <a href="/guzhang-paicha/" class="btn btn-outline btn-sm">收藏故障排查中心</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

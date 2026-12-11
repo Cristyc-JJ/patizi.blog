@@ -1,16 +1,19 @@
 ---
-import TrustPageLayout from '../../layouts/TrustPageLayout.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import { SITE } from '../../config/site';
 ---
 
-<TrustPageLayout
-  title="服务条款"
-  description={`${SITE.name}（${SITE.domain}）网站使用与服务条款。`}
-  breadcrumbs={[{ label: '首页', href: '/' }, { label: '服务条款' }]}
->
-  <p>访问与使用 {SITE.name}（{SITE.domain}）即表示您理解并同意以下条款：</p>
-  <ul>
-    <li>本站提供的指南、教程与静态套餐对照仅供信息参考，请在使用前自行核对目标服务商的最新官方条款。</li>
-    <li>未经授权，禁止恶意抓取、镜像或冒用 {SITE.name} 品牌名义发布虚假信息。</li>
-  </ul>
-</TrustPageLayout>
+<BaseLayout title="服务条款与免责声明" description="爬梯子 PATIZI 服务条款、内容边界说明与合规使用免责声明。" canonicalPath="/terms/">
+  <PageHeader kicker="TERMS & DISCLAIMER" title="服务条款与免责声明" description={`生效与更新日期：${SITE.lastUpdated}`} breadcrumbs={[{ label: '服务条款与免责声明' }]} />
+  <section class="section">
+    <div class="container" style="max-width:860px;">
+      <div class="prose card">
+        <h2>内容性质与合规提醒</h2>
+        <p>爬梯子 PATIZI（patizi.blog）所发布的网络技术科普、开源客户端配置教程与公开资料整理，仅供合法合规的网络技术学习、科研信息检索与海外办公参考。用户应自觉遵守所在国家及地区的法律法规。</p>
+        <h2>信息时效与免责</h2>
+        <p>第三方服务商的价格、线路、可用性与政策可能随时调整，请以下单前对应官方网站实时条款为准。本站不对任何第三方网络服务的运营稳定性承担担保责任。</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

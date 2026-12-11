@@ -1,20 +1,45 @@
 ---
-import TrustPageLayout from '../../layouts/TrustPageLayout.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import { SITE } from '../../config/site';
 ---
 
-<TrustPageLayout
-  title={`关于${SITE.name}`}
-  description={`了解${SITE.name}（${SITE.domain}）的品牌定位、服务范围与内容准则。`}
-  breadcrumbs={[{ label: '首页', href: '/' }, { label: '关于我们' }]}
+<BaseLayout
+  title="关于爬梯子 PATIZI"
+  description="了解爬梯子 PATIZI（patizi.blog）的品牌定位、编辑原则与长期愿景：让中文用户看懂梯子、选对机场、找到合适的软件并解决实际网络问题。"
+  canonicalPath="/about/"
 >
-  <p><strong>{SITE.name}（{SITE.enName}，{SITE.domain}）</strong>是一个专注于机场推荐、客观品牌评测、套餐静态对比与网络技术科普的中文内容门户。</p>
-  <h2>我们的定位与理念</h2>
-  <p>口号：<strong>「{SITE.slogan}」</strong>。我们致力于将分散的技术参数、线路差异与套餐条款整理为清晰、可核验的决策参考，同时建设长期可沉淀的客户端教程与网络知识库。</p>
-  <h2>内容与事实原则</h2>
-  <ul>
-    <li>坚持事实优先，不虚构未确认的品牌价格、测速成绩或运营时间。</li>
-    <li>套餐对比严格采用固定静态展示，统一按“月付 → 年付 → 一次性”排列。</li>
-    <li>所有结构化数据（Schema）严格与页面可见内容保持一致。</li>
-  </ul>
-</TrustPageLayout>
+  <PageHeader
+    kicker="ABOUT PATIZI"
+    title="关于爬梯子 PATIZI"
+    description={SITE.tagline}
+    breadcrumbs={[{ label: '关于我们' }]}
+  />
+
+  <section class="section">
+    <div class="container" style="max-width:860px;">
+      <div class="prose card">
+        <h2>我们为什么建立「爬梯子 PATIZI」？</h2>
+        <p>
+          中文互联网中关于梯子、机场、VPN 与代理客户端的信息长期充斥着两类乱象：一是毫无测试依据却动辄「全网第一 1000Mbps」的返佣营销页，二是过时多年、甚至诱导下载仿冒木马客户端的搬运站。
+        </p>
+        <p>
+          <strong>爬梯子 PATIZI（patizi.blog）</strong> 希望成为一套真正清晰、克制、长期可信赖的综合型中文网络工具门户——将<strong>梯子推荐、机场与 VPN 评测、开源代理客户端教程、网络技术百科与故障排查</strong>整合在同一套知识体系里。
+        </p>
+
+        <h2>我们的四条编辑底线</h2>
+        <ol>
+          <li><strong>不编造品牌与测速</strong>：未在公开测试环境下完成的测速、延迟与稳定性分数，绝不虚构展示。</li>
+          <li><strong>严格区分证据层级</strong>：每条品牌与技术资料均明确标注「官方公开资料」「编辑部核对」「独立实测」或「编辑部分析」。</li>
+          <li><strong>客户端只指官方源</strong>：所有软件推荐仅指向官方开源仓库（GitHub）或正规应用商店，绝不提供来路不明的第三方打包下载。</li>
+          <li><strong>推荐与教程清晰隔离</strong>：技术百科与故障排查坚持客观中立，不强行夹带无关营销导流。</li>
+        </ol>
+
+        <h2>联系与纠错</h2>
+        <p>
+          如果你发现任何客户端版本更新、品牌条款变动或教程步骤疏漏，欢迎前往 <a href="/feedback/">纠错与反馈页面</a> 告知我们。
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

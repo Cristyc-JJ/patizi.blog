@@ -1,0 +1,299 @@
+---
+import { TOP_THREE_AIRPORTS } from '../data/airports';
+---
+
+<!-- 三张梯级主推卡片：严格保证 NO.01 边缘节点卡片最高最大，NO.02 极连云次之，NO.03 光年梯第三 -->
+<div class="podium-grid">
+  {TOP_THREE_AIRPORTS.map((brand) => {
+    const isFirst = brand.ranking === 1;
+    const isSecond = brand.ranking === 2;
+    return (
+      <article class:list={['podium-card', { 'podium-1': isFirst, 'podium-2': isSecond, 'podium-3': !isFirst && !isSecond }]}>
+        <div class="podium-head">
+          <span class:list={['podium-badge', { 'pb-1': isFirst, 'pb-2': isSecond, 'pb-3': !isFirst && !isSecond }]}>
+            NO.0{brand.ranking} · {brand.recommendationBadge}
+          </span>
+          <span class="podium-mult">倍率 {brand.multiplier.replace('（参考资料标注）', '')}</span>
+        </div>
+
+        <div class="podium-brand">
+          <div class:list={['podium-logo', { 'logo-lg': isFirst }]}>
+            <img
+              src={brand.logo}
+              alt={`${brand.name} (${brand.englishName}) 品牌 Logo`}
+              width={isFirst ? 64 : 52}
+              height={isFirst ? 64 : 52}
+            />
+          </div>
+          <div class="podium-title-wrap">
+            <h3>
+              <a href={`/airports/${brand.slug}/`}>{brand.name}</a>
+            </h3>
+            <span class="podium-en">{brand.englishName} · {brand.routeType}</span>
+          </div>
+        </div>
+
+        <p class="podium-summary">{brand.summary}</p>
+
+        {isFirst && (
+          <div class="podium-highlights">
+            <span>✓ 全线 IPLC 专线 · 200+ 节点</span>
+            <span>✓ 月付 / 年付 / 永久不限时全覆盖</span>
+          </div>
+        )}
+
+        <div class="podium-price-box">
+          <div>
+            <span class="plabel">最低月付</span>
+            <strong class="pval">{brand.lowestMonthlyPrice}</strong>
+          </div>
+          <div>
+            <span class="plabel">代表流量</span>
+            <strong class="ptraffic">{brand.representativeTraffic}</strong>
+          </div>
+          <div>
+            <span class="plabel">参考优惠码</span>
+            <strong class="pcode">{brand.couponCode}</strong>
+          </div>
+        </div>
+
+        <div class="podium-actions">
+          <a href={`/airports/${brand.slug}/`} class="btn btn-outline btn-sm">详细评测</a>
+          <a
+            href={brand.officialRegisterUrl}
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            class:list={['btn btn-sm', isFirst ? 'btn-primary' : 'btn-dark']}
+          >
+            官方入口 ↗
+          </a>
+        </div>
+      </article>
+    );
+  })}
+</div>
+
+<style>
+  .podium-grid {
+    display: grid;
+    grid-template-columns: 1.18fr 1fr 0.96fr;
+    gap: 1.25rem;
+    align-items: end;
+  }
+
+  .podium-card {
+    background: #FFFFFF;
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    box-shadow: var(--shadow-xs);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .podium-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* 第一主推：明确最高、最宽、视觉重心最强 */
+  .podium-1 {
+    border: 2.5px solid var(--accent-orange);
+    background: linear-gradient(180deg, #FFF6F2 0%, #FFFFFF 48%);
+    padding: 1.7rem 1.55rem;
+    min-height: 452px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .podium-2 {
+    border-top: 4px solid var(--accent-lime);
+    min-height: 396px;
+  }
+
+  .podium-3 {
+    border-top: 4px solid var(--accent-ridge);
+    min-height: 368px;
+  }
+
+  .podium-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .podium-badge {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 0.24rem 0.68rem;
+    border-radius: var(--radius-pill);
+  }
+
+  .pb-1 {
+    background: var(--accent-orange);
+    color: #FFFFFF;
+    font-size: 0.78rem;
+  }
+
+  .pb-2 {
+    background: var(--accent-lime);
+    color: var(--ink-strong);
+  }
+
+  .pb-3 {
+    background: var(--accent-ridge);
+    color: #FFFFFF;
+  }
+
+  .podium-mult {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+    background: var(--bg-surface-soft);
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-pill);
+  }
+
+  .podium-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .podium-logo {
+    width: 54px;
+    height: 54px;
+    border-radius: 13px;
+    background: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .podium-logo.logo-lg {
+    width: 66px;
+    height: 66px;
+    border-radius: 15px;
+    box-shadow: var(--shadow-xs);
+  }
+
+  .podium-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .podium-title-wrap {
+    min-width: 0;
+  }
+
+  .podium-brand h3 {
+    font-size: 1.24rem;
+    font-weight: 900;
+  }
+
+  .podium-1 .podium-brand h3 {
+    font-size: 1.42rem;
+  }
+
+  .podium-brand h3 a:hover {
+    color: var(--accent-orange);
+  }
+
+  .podium-en {
+    display: block;
+    font-size: 0.77rem;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .podium-summary {
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+    line-height: 1.6;
+    margin: 0;
+    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .podium-1 .podium-summary {
+    -webkit-line-clamp: 4;
+    font-size: 0.9rem;
+    color: var(--ink-body);
+  }
+
+  .podium-highlights {
+    display: grid;
+    gap: 0.25rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent-ridge);
+    background: var(--accent-lime-soft);
+    border-radius: var(--radius-xs);
+    padding: 0.55rem 0.75rem;
+  }
+
+  .podium-price-box {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+    background: var(--bg-surface-soft);
+    border-radius: var(--radius-sm);
+    padding: 0.68rem 0.72rem;
+  }
+
+  .plabel {
+    display: block;
+    font-size: 0.68rem;
+    color: var(--ink-subtle);
+  }
+
+  .pval {
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    font-weight: 900;
+    color: var(--accent-orange);
+  }
+
+  .ptraffic {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--ink-strong);
+  }
+
+  .pcode {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--ink-strong);
+  }
+
+  .podium-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+  }
+
+  @media (max-width: 980px) {
+    .podium-grid {
+      grid-template-columns: 1fr;
+      align-items: stretch;
+    }
+    .podium-1,
+    .podium-2,
+    .podium-3 {
+      min-height: auto;
+    }
+  }
+</style>

@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+
+const reviews = await getCollection('reviews');
+---
+
+<BaseLayout
+  title="VPN 品牌评测：基于官方公开技术资料与隐私审计的深度拆解"
+  description="汇总爬梯子 PATIZI 商业 VPN 深度资料评测文章，包含 Mullvad VPN、Proton VPN 等品牌公开架构、协议与退款政策核对。"
+  canonicalPath="/vpn-pingce/"
+>
+  <PageHeader
+    kicker="03 · VPN REVIEWS"
+    title="VPN 品牌深度评测"
+    description="每一篇评测严格区分官方公开技术资料、编辑部分析与实测状态，帮助你做出清醒客观的判断。"
+    breadcrumbs={[{ label: 'VPN 推荐', href: '/vpn-tuijian/' }, { label: 'VPN 品牌评测' }]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2">
+        {reviews.map((r) => (
+          <a href={`/reviews/${r.id}/`} class="card card-interactive" style="display:flex;flex-direction:column;gap:0.65rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="badge badge-sky">{r.data.category}</span>
+              <span style="font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-subtle);">{r.data.updatedAt}</span>
+            </div>
+            <h2 style="font-size:1.15rem;font-weight:800;">{r.data.title}</h2>
+            <p style="font-size:0.9rem;color:var(--ink-muted);margin:0;flex:1;">{r.data.description}</p>
+            <span style="font-size:0.84rem;font-weight:700;color:var(--accent-orange);">阅读深度评测 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

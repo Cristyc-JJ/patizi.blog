@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { AIRPORTS } from '../../data/airports';
+---
+
+<BaseLayout
+  title="机场深度评测：12 家机场独立评测与档案总索引"
+  description="汇总爬梯子 PATIZI 12 家机场独立深度评测入口：包含边缘节点、极连云、光年梯、速界、快狸、可信云等完整套餐、线路、协议与优缺点拆解。"
+  canonicalPath="/jichang-pingce/"
+>
+  <PageHeader
+    kicker="02 · AIRPORT REVIEWS"
+    title="12 家机场深度评测总索引"
+    description="每家品牌均设有独立 18 模块档案与评测页面，包含完整套餐表、线路与协议拆解、使用限制、FAQ 与官方注册入口。"
+    breadcrumbs={[{ label: '机场推荐', href: '/jichang-tuijian/' }, { label: '机场深度评测' }]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-3">
+        {AIRPORTS.map((b) => (
+          <article class="card card-interactive" style="display:flex;flex-direction:column;gap:0.75rem;">
+            <div style="display:flex;align-items:center;gap:0.75rem;">
+              <div style="width:46px;height:46px;border-radius:10px;border:1px solid var(--border-subtle);background:#fff;padding:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <img src={b.logo} alt={`${b.name} Logo`} width="36" height="36" style="width:100%;height:100%;object-fit:contain;" />
+              </div>
+              <div>
+                <span class="badge badge-orange">NO.{String(b.ranking).padStart(2, '0')}</span>
+                <h2 style="font-size:1.08rem;margin-top:0.2rem;">{b.name}（{b.englishName}）</h2>
+              </div>
+            </div>
+            <p style="font-size:0.87rem;color:var(--ink-muted);margin:0;flex:1;">{b.summary}</p>
+            <div style="font-size:0.8rem;color:var(--ink-body);background:var(--bg-surface);padding:0.55rem 0.7rem;border-radius:var(--radius-xs);">
+              <strong>{b.lowestMonthlyPrice}</strong> · {b.routeType} · {b.plans.length} 档套餐
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
+              <a href={`/airports/${b.slug}/`} class="btn btn-outline btn-sm">阅读深度评测</a>
+              <a href={b.officialRegisterUrl} target="_blank" rel="noopener noreferrer nofollow" class="btn btn-dark btn-sm">官方注册 ↗</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

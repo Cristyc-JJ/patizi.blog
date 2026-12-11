@@ -1,0 +1,186 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { VPN_BRANDS } from '../../data/brands';
+import { AIRPORTS } from '../../data/airports';
+import { CLIENT_SOFTWARES } from '../../data/clients';
+
+const guides = await getCollection('guides');
+const knowledge = await getCollection('knowledge');
+const troubleshooting = await getCollection('troubleshooting');
+const reviews = await getCollection('reviews');
+
+const searchIndex = [
+  ...guides.map((e) => ({
+    title: e.data.title,
+    desc: e.data.description,
+    category: e.data.category,
+    tags: e.data.tags.join(' '),
+    href: `/guides/${e.id}/`,
+  })),
+  ...knowledge.map((e) => ({
+    title: e.data.title,
+    desc: e.data.description,
+    category: `百科 · ${e.data.category}`,
+    tags: e.data.tags.join(' '),
+    href: `/knowledge/${e.id}/`,
+  })),
+  ...troubleshooting.map((e) => ({
+    title: e.data.title,
+    desc: e.data.description,
+    category: `故障 · ${e.data.category}`,
+    tags: e.data.tags.join(' '),
+    href: `/troubleshooting/${e.id}/`,
+  })),
+  ...reviews.map((e) => ({
+    title: e.data.title,
+    desc: e.data.description,
+    category: `评测 · ${e.data.category}`,
+    tags: e.data.tags.join(' '),
+    href: `/reviews/${e.id}/`,
+  })),
+  ...AIRPORTS.map((a) => ({
+    title: `${a.name}（${a.englishName}）· ${a.lowestMonthlyPrice}`,
+    desc: a.summary,
+    category: `机场品牌 · NO.${String(a.ranking).padStart(2, '0')}`,
+    tags: `${a.englishName} ${a.couponCode} ${a.routeType} ${a.protocols.join(' ')} ${a.keywords.join(' ')}`,
+    href: `/airports/${a.slug}/`,
+  })),
+  ...VPN_BRANDS.map((b) => ({
+    title: b.name,
+    desc: b.summary,
+    category: 'VPN 档案',
+    tags: `${b.englishName} ${b.protocols.join(' ')}`,
+    href: `/brands/${b.slug}/`,
+  })),
+  ...CLIENT_SOFTWARES.map((c) => ({
+    title: `${c.name} 客户端`,
+    desc: c.tagline,
+    category: '代理软件',
+    tags: `${c.platforms.join(' ')} ${c.protocols.join(' ')}`,
+    href: c.hubUrl,
+  })),
+];
+---
+
+<BaseLayout
+  title="全站搜索：查找梯子推荐、机场、VPN、客户端与故障排查"
+  description="支持按关键词即时检索爬梯子 PATIZI 全站 42+ 篇教程百科、品牌数据库档案与主流代理客户端。"
+  canonicalPath="/search/"
+  noIndex={true}
+>
+  <PageHeader
+    kicker="SITE SEARCH"
+    title="爬梯子 PATIZI 全站搜索"
+    description="输入品牌名、客户端（Clash Verge Rev / Shadowrocket / sing-box）、协议（IPLC / VLESS / Hysteria2）或报错症状。"
+    breadcrumbs={[{ label: '站内搜索' }]}
+  />
+
+  <section class="section">
+    <div class="container" style="max-width:920px;">
+      <div class="search-bar-box">
+        <input
+          id="site-search-input"
+          type="search"
+          placeholder="输入关键词，例如：梯子推荐、Clash Verge Rev、节点超时、ChatGPT、Mullvad..."
+          autocomplete="off"
+        />
+        <span id="search-count" class="search-count">共收录 {searchIndex.length} 条索引</span>
+      </div>
+
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </section>
+
+  <script define:vars={{ searchIndex }}>
+    const input = document.getElementById('site-search-input');
+    const resultsEl = document.getElementById('search-results');
+    const countEl = document.getElementById('search-count');
+
+    function render(query) {
+      const q = (query || '').trim().toLowerCase();
+      const matched = !q
+        ? searchIndex.slice(0, 12)
+        : searchIndex.filter((item) => {
+            const hay = `${item.title} ${item.desc} ${item.category} ${item.tags}`.toLowerCase();
+            return q.split(/\s+/).every((term) => hay.includes(term));
+          });
+
+      if (countEl) {
+        countEl.textContent = q
+          ? `找到 ${matched.length} 条相关结果`
+          : `推荐浏览（共 ${searchIndex.length} 条全站索引）`;
+      }
+
+      if (!resultsEl) return;
+      if (matched.length === 0) {
+        resultsEl.innerHTML = `<div class="card"><p style="margin:0;color:var(--ink-muted);">未找到与「${q}」直接匹配的结果，建议尝试更简短的关键词（如：机场、VPN、Clash、Shadowrocket、超时、DNS）。</p></div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = matched
+        .map(
+          (item) => `
+          <a href="${item.href}" class="card card-interactive search-hit">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;margin-bottom:0.35rem;">
+              <span class="badge badge-orange">${item.category}</span>
+              <span style="font-family:var(--font-mono);font-size:0.76rem;color:var(--ink-subtle);">${item.href}</span>
+            </div>
+            <h2 style="font-size:1.06rem;margin-bottom:0.3rem;">${item.title}</h2>
+            <p style="font-size:0.88rem;color:var(--ink-muted);margin:0;">${item.desc}</p>
+          </a>
+        `
+        )
+        .join('');
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const initialQ = params.get('q') || '';
+    if (input) {
+      input.value = initialQ;
+      input.addEventListener('input', (e) => render(e.target.value));
+    }
+    render(initialQ);
+  </script>
+</BaseLayout>
+
+<style>
+  .search-bar-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--bg-card);
+    border: 2px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 0.65rem 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .search-bar-box:focus-within {
+    border-color: var(--accent-orange);
+  }
+
+  .search-bar-box input {
+    flex: 1;
+    min-width: 200px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    font-family: inherit;
+    background: transparent;
+    color: var(--ink-strong);
+  }
+
+  .search-count {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--ink-subtle);
+  }
+
+  .search-results {
+    display: grid;
+    gap: 0.9rem;
+  }
+</style>

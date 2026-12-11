@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { CLIENT_SOFTWARES } from '../../data/clients';
+---
+
+<BaseLayout
+  title="2026 梯子软件推荐：Windows、macOS、iPhone 与 Android 代理客户端大全"
+  description="汇总 2026 年主流且维护活跃的代理软件客户端：Clash Verge Rev、Mihomo、Shadowrocket、sing-box、FlClash 与 v2rayN 官方渠道核对与上手教程。"
+  canonicalPath="/tizi-ruanjian/"
+>
+  <PageHeader
+    variant="client"
+    kicker="05 · PROXY SOFTWARE"
+    title="2026梯子软件推荐：Windows、macOS、iOS与Android客户端指南"
+    description="代理客户端本身不含节点，选对开源活跃的软件并从官方仓库下载，是稳定与安全的第一道防线。"
+    breadcrumbs={[{ label: '软件客户端' }]}
+    badges={['核心频道 04', '6 款主流客户端', '官方仓库核对']}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-3" style="margin-bottom:2.25rem;">
+        {CLIENT_SOFTWARES.map((c) => (
+          <article class="card card-interactive" style="display:flex;flex-direction:column;gap:0.7rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="badge badge-sky">{c.difficulty}</span>
+              <span style="font-size:0.76rem;color:var(--ink-subtle);">{c.license}</span>
+            </div>
+            <h2 style="font-size:1.18rem;font-weight:800;">
+              <a href={c.hubUrl}>{c.name}</a>
+            </h2>
+            <p style="font-size:0.89rem;color:var(--ink-muted);margin:0;">{c.tagline}</p>
+            <div style="font-size:0.82rem;color:var(--ink-body);background:var(--bg-surface);padding:0.65rem 0.8rem;border-radius:var(--radius-xs);">
+              <strong>支持系统：</strong>{c.platforms.join(' / ')}<br />
+              <strong>底层内核：</strong>{c.coreEngine}
+            </div>
+            <p style="font-size:0.8rem;color:#B45309;margin:0;">提醒：{c.caution}</p>
+            <div style="display:flex;gap:0.5rem;margin-top:auto;padding-top:0.4rem;flex-wrap:wrap;">
+              <a href={c.hubUrl} class="btn btn-outline btn-sm">软件专题</a>
+              <a href={c.tutorialUrl} class="btn btn-dark btn-sm">使用教程</a>
+              <a href={c.officialUrl} target="_blank" rel="noopener noreferrer nofollow" class="btn btn-outline btn-sm">官方仓库 ↗</a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="notice-box notice-orange">
+        <strong>下载安全提醒：</strong>请勿在搜索引擎随意下载所谓「中文破解版」代理软件。阅读 <a href="/guides/tizi-ruanjian-tuijian-wanzheng-zhinan/" style="color:var(--accent-orange);text-decoration:underline;">梯子软件推荐完整指南</a> 获取全平台安全核对清单。
+      </div>
+    </div>
+  </section>
+</BaseLayout>

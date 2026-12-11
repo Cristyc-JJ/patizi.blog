@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { SITE } from '../../config/site';
+---
+
+<BaseLayout title="纠错与反馈" description="欢迎向爬梯子 PATIZI 编辑部提交资料变动、错别字纠错、客户端版本更新或新专题建议。" canonicalPath="/feedback/">
+  <PageHeader kicker="FEEDBACK" title="纠错与反馈" description="网络工具与服务条款更新极快，欢迎帮助我们保持内容准确与透明。" breadcrumbs={[{ label: '纠错与反馈' }]} />
+  <section class="section">
+    <div class="container" style="max-width:820px;">
+      <div class="prose card">
+        <h2>反馈范围</h2>
+        <ul>
+          <li>品牌官网价格、设备数、退款政策或协议支持发生变更；</li>
+          <li>开源客户端（Clash Verge Rev / Mihomo / Shadowrocket / sing-box）官方地址或配置步骤更新；</li>
+          <li>文章中的技术细节勘误或希望补充的故障排查场景。</li>
+        </ul>
+        <h2>联系编辑部</h2>
+        <p>请发送邮件至：<strong>{SITE.email}</strong>，并附上相关页面链接与公开资料来源，我们核实后将第一时间更新并在 <a href="/changelog/">更新记录</a> 中标注。</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
